@@ -11,7 +11,13 @@ from google.genai import types
 from google.adk.agents import Agent
 from google.adk.runners import InMemoryRunner
 from google.adk.models.google_llm import Gemini
-from google.adk.tools import McpToolset
+try:
+    from google.adk.tools import McpToolset
+except ImportError:
+    try:
+        from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
+    except ImportError:
+        from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset as McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams, StdioServerParameters
 
 from skills import fetch_pictogram_by_keyword
