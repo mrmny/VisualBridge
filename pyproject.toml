@@ -10,8 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "fastmcp",
-    "google-adk",
-    "google-cloud-storage>=3.0.0",
+    "google-adk>=1.0.0",
     "google-genai",
     "mcp",
     "python-dotenv",
