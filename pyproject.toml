@@ -23,3 +23,6 @@ dependencies = [
 
 [tool.setuptools]
 py-modules = ["app", "agents", "skills", "i18n", "cli", "mcp_server", "visual_abc"]
+
+[tool.poetry]
+package-mode = false
