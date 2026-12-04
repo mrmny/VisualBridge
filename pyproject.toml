@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visualbridge"
+version = "0.1.0"
+description = "VisualBridge - Visual accessibility and interactive learning assistant"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp",
+    "google-adk",
+    "google-genai",
+    "mcp",
+    "python-dotenv",
+    "requests",
+    "sphinx",
+    "streamlit",
+    "starlette<0.40.0",
+]
+
+[tool.setuptools]
+py-modules = ["app", "agents", "skills", "i18n", "cli", "mcp_server", "visual_abc"]

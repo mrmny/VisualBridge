@@ -1,9 +1,0 @@
-fastmcp
-google-adk
-google-genai
-mcp
-python-dotenv
-requests
-sphinx
-streamlit
-starlette<0.40.0
