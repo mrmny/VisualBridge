@@ -3,6 +3,7 @@ import unittest
 from i18n import TranslationManager
 from visual_abc import (
     HUNGARIAN_ABC,
+    LETTER_WORDS,
     MILESTONE_MESSAGES,
     PRAISE_MESSAGES,
     get_active_alphabet,
@@ -52,6 +53,7 @@ class TestVisualABC(unittest.TestCase):
         default_abc = get_active_alphabet()
         self.assertEqual(len(default_abc), 40)
         default_uppers = {item["upper"] for item in default_abc}
+        self.assertIn("Dz", default_uppers)
         for foreign in ("Q", "W", "X", "Y"):
             self.assertNotIn(foreign, default_uppers)
 
@@ -64,7 +66,10 @@ class TestVisualABC(unittest.TestCase):
         self.assertNotIn("X", partial_uppers)
 
         full_abc = get_active_alphabet(
-            include_q=True, include_w=True, include_x=True, include_y=True
+            include_q=True,
+            include_w=True,
+            include_x=True,
+            include_y=True,
         )
         self.assertEqual(len(full_abc), 44)
 
@@ -77,6 +82,7 @@ class TestVisualABC(unittest.TestCase):
         self.assertIn("Dzs", html_default)
         self.assertIn("0.9", html_default)
         self.assertIn("⭐ 0 / 40", html_default)
+        self.assertIn("item.upper !== 'Dz'", html_default)
 
         html_full = render_visual_abc_html(
             speech_rate=1.0,
@@ -86,6 +92,26 @@ class TestVisualABC(unittest.TestCase):
             include_y=True,
         )
         self.assertIn("⭐ 0 / 44", html_full)
+        self.assertIn("Szótanulás", html_full)
+        self.assertIn("btn-mode-words", html_full)
+
+    def test_letter_words_complete_and_varied(self):
+        self.assertEqual(len(LETTER_WORDS), 43)
+        self.assertNotIn("Dz", LETTER_WORDS)
+        for item in HUNGARIAN_ABC:
+            upper = item["upper"]
+            if upper == "Dz":
+                continue
+            self.assertIn(upper, LETTER_WORDS)
+            pool = LETTER_WORDS[upper]
+            self.assertGreaterEqual(len(pool), 2, f"{upper} should have >= 2 words")
+            for entry in pool:
+                self.assertTrue(entry["emoji"])
+                self.assertTrue(entry["word"])
+                self.assertTrue(
+                    entry["word"].lower().startswith(upper.lower()),
+                    f"{entry['word']} should start with {upper}",
+                )
 
     def test_i18n_keys_loaded(self):
         mgr = TranslationManager()

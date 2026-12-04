@@ -77,6 +77,54 @@ MILESTONE_MESSAGES = {
 
 OPTIONAL_FOREIGN_LETTERS = ("Q", "W", "X", "Y")
 
+# HU: Kezdőbetűs szavak és képek (emojik) a Szótanulás módhoz (nem mindig ugyanaz jelenik meg)
+# EN: Word pools with emojis per Hungarian letter for the Word Learning mode
+LETTER_WORDS = {
+    "A": [{"emoji": "🍎", "word": "alma"}, {"emoji": "🪑", "word": "asztal"}, {"emoji": "🚗", "word": "autó"}],
+    "Á": [{"emoji": "🛏️", "word": "ágy"}, {"emoji": "🌿", "word": "ág"}, {"emoji": "🐾", "word": "állat"}],
+    "B": [{"emoji": "🐸", "word": "béka"}, {"emoji": "🍌", "word": "banán"}, {"emoji": "🐞", "word": "bogár"}],
+    "C": [{"emoji": "🍋", "word": "citrom"}, {"emoji": "🐱", "word": "cica"}, {"emoji": "🍬", "word": "cukor"}],
+    "Cs": [{"emoji": "🍫", "word": "csoki"}, {"emoji": "⭐", "word": "csillag"}, {"emoji": "🥾", "word": "csizma"}],
+    "D": [{"emoji": "🥁", "word": "dob"}, {"emoji": "🦕", "word": "dínó"}, {"emoji": "🥜", "word": "dió"}],
+    "Dzs": [{"emoji": "🌴", "word": "dzsungel"}, {"emoji": "🥋", "word": "dzsúdó"}, {"emoji": "🥤", "word": "dzsúsz"}],
+    "E": [{"emoji": "🐭", "word": "egér"}, {"emoji": "☂️", "word": "esernyő"}, {"emoji": "🍓", "word": "eper"}],
+    "É": [{"emoji": "🌙", "word": "éjszaka"}, {"emoji": "🍰", "word": "édes"}, {"emoji": "🧭", "word": "észak"}],
+    "F": [{"emoji": "🌳", "word": "fa"}, {"emoji": "🍦", "word": "fagyi"}, {"emoji": "🐺", "word": "farkas"}],
+    "G": [{"emoji": "🍄", "word": "gomba"}, {"emoji": "🦢", "word": "gólya"}, {"emoji": "⚽", "word": "golyó"}],
+    "Gy": [{"emoji": "🕯️", "word": "gyertya"}, {"emoji": "💍", "word": "gyűrű"}, {"emoji": "🦎", "word": "gyík"}],
+    "H": [{"emoji": "🏠", "word": "ház"}, {"emoji": "⛄", "word": "hóember"}, {"emoji": "🐟", "word": "hal"}],
+    "I": [{"emoji": "🏫", "word": "iskola"}, {"emoji": "🥛", "word": "ital"}, {"emoji": "✏️", "word": "irka"}],
+    "Í": [{"emoji": "🏹", "word": "íj"}, {"emoji": "📝", "word": "írás"}, {"emoji": "💎", "word": "írisz"}],
+    "J": [{"emoji": "🧊", "word": "jég"}, {"emoji": "🐑", "word": "juh"}, {"emoji": "🧸", "word": "játék"}],
+    "K": [{"emoji": "🐶", "word": "kutya"}, {"emoji": "👑", "word": "korona"}, {"emoji": "🍐", "word": "körte"}],
+    "L": [{"emoji": "🐎", "word": "ló"}, {"emoji": "🎈", "word": "lufi"}, {"emoji": "🦆", "word": "lúd"}],
+    "Ly": [{"emoji": "🕳️", "word": "lyuk"}, {"emoji": "🧀", "word": "lyukas"}, {"emoji": "📎", "word": "lyukasztó"}],
+    "M": [{"emoji": "🐒", "word": "majom"}, {"emoji": "🍯", "word": "méz"}, {"emoji": "🐿️", "word": "mókus"}],
+    "N": [{"emoji": "☀️", "word": "nap"}, {"emoji": "🍊", "word": "narancs"}, {"emoji": "👵", "word": "néni"}],
+    "Ny": [{"emoji": "🐰", "word": "nyúl"}, {"emoji": "🌻", "word": "nyár"}, {"emoji": "🧣", "word": "nyak"}],
+    "O": [{"emoji": "🦁", "word": "oroszlán"}, {"emoji": "👃", "word": "orr"}, {"emoji": "🫒", "word": "olaj"}],
+    "Ó": [{"emoji": "⌚", "word": "óra"}, {"emoji": "🧸", "word": "óvoda"}, {"emoji": "🌊", "word": "óceán"}],
+    "Ö": [{"emoji": "🤗", "word": "ölelés"}, {"emoji": "🦺", "word": "öv"}, {"emoji": "5️⃣", "word": "öt"}],
+    "Ő": [{"emoji": "🦌", "word": "őz"}, {"emoji": "🍂", "word": "ősz"}, {"emoji": "🛡️", "word": "őr"}],
+    "P": [{"emoji": "🦋", "word": "pillangó"}, {"emoji": "🍅", "word": "paradicsom"}, {"emoji": "🍕", "word": "pizza"}],
+    "Q": [{"emoji": "🏍️", "word": "quad"}, {"emoji": "👑", "word": "queen"}],
+    "R": [{"emoji": "🦊", "word": "róka"}, {"emoji": "🚀", "word": "rakéta"}, {"emoji": "🌹", "word": "rózsa"}],
+    "S": [{"emoji": "🦔", "word": "sün"}, {"emoji": "🧀", "word": "sajt"}, {"emoji": "🧣", "word": "sál"}],
+    "Sz": [{"emoji": "🍇", "word": "szőlő"}, {"emoji": "❤️", "word": "szív"}, {"emoji": "👁️", "word": "szem"}],
+    "T": [{"emoji": "🐢", "word": "teknős"}, {"emoji": "🍰", "word": "torta"}, {"emoji": "🐯", "word": "tigris"}],
+    "Ty": [{"emoji": "🐔", "word": "tyúk"}, {"emoji": "🥚", "word": "tyúktojás"}],
+    "U": [{"emoji": "🛣️", "word": "utca"}, {"emoji": "☝️", "word": "ujj"}, {"emoji": "🦘", "word": "ugrás"}],
+    "Ú": [{"emoji": "🛣️", "word": "út"}, {"emoji": "📰", "word": "újság"}, {"emoji": "🏊", "word": "úszás"}],
+    "Ü": [{"emoji": "🍾", "word": "üveg"}, {"emoji": "🎉", "word": "ünnep"}, {"emoji": "🪑", "word": "ülés"}],
+    "Ű": [{"emoji": "🚀", "word": "űrhajó"}, {"emoji": "👾", "word": "űrlény"}, {"emoji": "🌌", "word": "űr"}],
+    "V": [{"emoji": "🚂", "word": "vonat"}, {"emoji": "🌺", "word": "virág"}, {"emoji": "💧", "word": "víz"}],
+    "W": [{"emoji": "🧇", "word": "waffle"}, {"emoji": "📶", "word": "wifi"}],
+    "X": [{"emoji": "🎼", "word": "xilofon"}, {"emoji": "🩻", "word": "x-ray"}],
+    "Y": [{"emoji": "⛵", "word": "yacht"}, {"emoji": "🧘", "word": "yoga"}],
+    "Z": [{"emoji": "🎵", "word": "zene"}, {"emoji": "🦓", "word": "zebra"}, {"emoji": "🚩", "word": "zászló"}],
+    "Zs": [{"emoji": "🦒", "word": "zsiráf"}, {"emoji": "🥖", "word": "zsemle"}, {"emoji": "🎒", "word": "zsák"}],
+}
+
 
 def get_active_alphabet(
     include_q: bool = False,
@@ -95,7 +143,7 @@ def get_active_alphabet(
         "Y": include_y,
     }
     return [
-        item
+        {**item, "words": LETTER_WORDS.get(item["upper"], [])}
         for item in HUNGARIAN_ABC
         if item["upper"] not in flags or flags[item["upper"]]
     ]
@@ -136,10 +184,10 @@ def render_visual_abc_html(
 ) -> str:
     """
     HU: Létrehozza a Vizuális ABC interaktív HTML/CSS/JS felületét.
-        - Felül választható menüsor (első körben 1 alapértelmezett opció: Betűtanulás)
+        - Felül választható menüsor (Betűtanulás és Szótanulás módok)
         - Több sorban lefordított kártyák, alatta ABC sorrendben a betűk
         - Kimondásra (mikrofon vagy tartalék gomb) lehulló vakolat animációval megfordul a kártya,
-          megjelenik a nagy- és kisbetű, majd jöhet a következő betű dicsérettel és motivációval.
+          majd jöhet a következő betű dicsérettel és motivációval.
     EN: Generates the interactive HTML/CSS/JS UI for Visual ABC.
     """
     active_letters = get_active_alphabet(
@@ -220,14 +268,20 @@ def render_visual_abc_html(
     gap: 8px;
     padding: 10px 18px;
     border-radius: 999px;
-    border: 2px solid var(--primary);
-    background: var(--primary);
-    color: #ffffff;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text-main);
     font-size: 0.98rem;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }}
+
+  .mode-btn.active {{
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    transition: transform 0.15s ease, filter 0.15s ease;
   }}
 
   .mode-btn:hover {{
@@ -517,6 +571,26 @@ def render_visual_abc_html(
     font-size: 0.9rem;
   }}
 
+  .revealed-word-emoji {{
+    font-size: 1.85rem;
+    line-height: 1.1;
+    margin-top: 2px;
+  }}
+
+  .revealed-word-label {{
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    background: #dbeafe;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }}
+
   /* Letter label underneath each card in ABC order */
   .letter-under {{
     font-size: 1.15rem;
@@ -612,11 +686,14 @@ def render_visual_abc_html(
 </style>
 </head>
 <body>
-  <!-- Top menu bar with selectable buttons (1 default option in iteration 1) -->
+  <!-- Top menu bar with selectable buttons -->
   <div class="top-menu-bar" role="toolbar" aria-label="Vizuális ABC módok">
     <span class="menu-label">Mit szeretnél csinálni?</span>
-    <button type="button" class="mode-btn" aria-pressed="true" id="btn-mode-letters">
+    <button type="button" class="mode-btn active" aria-pressed="true" id="btn-mode-letters">
       🔤 Betűtanulás (Mondd ki a betűt!)
+    </button>
+    <button type="button" class="mode-btn" aria-pressed="false" id="btn-mode-words">
+      🖼️ Szótanulás (Kezdőbetűs szavak)
     </button>
   </div>
 
@@ -666,17 +743,29 @@ def render_visual_abc_html(
   <div class="abc-grid" id="abc-grid"></div>
 
 <script>
-  const LETTERS = {letters_json};
+  const ALL_LETTERS = {letters_json};
+  let LETTERS = ALL_LETTERS;
   const PRAISES = {praises_json};
   const MILESTONES = {milestones_json};
   const SPEECH_RATE = {safe_rate};
 
+  let currentMode = 'letters'; // 'letters' | 'words'
+  let pickedWords = [];
   let currentIndex = 0;
   let flippedSet = new Set();
   let soundEnabled = true;
   let isListening = false;
   let recognition = null;
   let praiseIdx = 0;
+
+  function syncLettersForMode() {{
+    LETTERS = currentMode === 'words'
+      ? ALL_LETTERS.filter(item => item.upper !== 'Dz')
+      : ALL_LETTERS;
+  }}
+
+  const btnModeLetters = document.getElementById('btn-mode-letters');
+  const btnModeWords = document.getElementById('btn-mode-words');
 
   const gridEl = document.getElementById('abc-grid');
   const targetBadgeEl = document.getElementById('target-badge');
@@ -720,10 +809,21 @@ def render_visual_abc_html(
       .trim();
   }}
 
-  function matchesTarget(transcript, targetObj) {{
+  function pickRandomWords() {{
+    pickedWords = LETTERS.map(item => {{
+      const pool = item.words || [];
+      if (!pool.length) return {{ emoji: '🔤', word: item.upper }};
+      return pool[Math.floor(Math.random() * pool.length)];
+    }});
+  }}
+
+  function matchesTarget(transcript, targetObj, idx) {{
     const norm = normalizeTranscript(transcript);
     if (!norm) return false;
     const accepted = targetObj.accepted.map(a => a.toLowerCase());
+    if (currentMode === 'words' && pickedWords[idx]) {{
+      accepted.push(pickedWords[idx].word.toLowerCase());
+    }}
     if (accepted.includes(norm)) return true;
     return norm.split(' ').some(tok => accepted.includes(tok));
   }}
@@ -761,6 +861,25 @@ def render_visual_abc_html(
         return `<span class="plaster-chunk" style="left:${{left}}%;top:${{top}}%;width:${{w}}px;height:${{h}}px;--dx:${{dx}};--dy:${{dy}};--rot:${{rot}};"></span>`;
       }}).join('');
 
+      const wordInfo = pickedWords[idx] || {{ emoji: '🔤', word: item.upper }};
+      const backContent = currentMode === 'words'
+        ? `
+            <span class="revealed-star">⭐</span>
+            <div class="revealed-word-emoji">${{wordInfo.emoji}}</div>
+            <div class="revealed-word-label">${{wordInfo.word}}</div>
+            <div class="revealed-letters" style="font-size: 1.25rem; margin-top: 3px;">
+              <span>${{item.upper}}</span>
+              <span class="revealed-lower" style="font-size: 1.1rem;">${{item.lower}}</span>
+            </div>
+          `
+        : `
+            <span class="revealed-star">⭐</span>
+            <div class="revealed-letters">
+              <span>${{item.upper}}</span>
+              <span class="revealed-lower">${{item.lower}}</span>
+            </div>
+          `;
+
       slot.innerHTML = `
         <div class="card-perspective">
           <div class="plaster-layer">${{plasterChunks}}</div>
@@ -769,11 +888,7 @@ def render_visual_abc_html(
               ?
             </div>
             <div class="card-face card-back">
-              <span class="revealed-star">⭐</span>
-              <div class="revealed-letters">
-                <span>${{item.upper}}</span>
-                <span class="revealed-lower">${{item.lower}}</span>
-              </div>
+              ${{backContent}}
             </div>
           </div>
         </div>
@@ -806,8 +921,13 @@ def render_visual_abc_html(
     if (currentIndex < LETTERS.length) {{
       const cur = LETTERS[currentIndex];
       targetBadgeEl.textContent = cur.upper;
-      targetPromptEl.textContent = `Mondd ki hangosan: „${{cur.upper}}”`;
-      targetSubEl.textContent = 'Ha kimondod, lehullik a vakolat és megfordul a kártya!';
+      if (currentMode === 'words') {{
+        targetPromptEl.textContent = `Mondd ki a betűt: „${{cur.upper}}”`;
+        targetSubEl.textContent = 'Ha kimondod, lehullik a vakolat és előbújik egy kép és szó!';
+      }} else {{
+        targetPromptEl.textContent = `Mondd ki hangosan: „${{cur.upper}}”`;
+        targetSubEl.textContent = 'Ha kimondod, lehullik a vakolat és megfordul a kártya!';
+      }}
       btnReveal.disabled = false;
       btnHint.disabled = false;
     }} else {{
@@ -838,8 +958,15 @@ def render_visual_abc_html(
       praise = MILESTONES[String(doneCount)];
     }}
 
-    praiseBannerEl.textContent = `🎉 ${{praise}}`;
-    speakHu(praise);
+    if (currentMode === 'words' && pickedWords[idx]) {{
+      const spokenWord = pickedWords[idx].word;
+      const capWord = spokenWord.charAt(0).toUpperCase() + spokenWord.slice(1);
+      praiseBannerEl.textContent = `🎉 ${{capWord}}! ${{praise}}`;
+      speakHu(`${{spokenWord}}. ${{praise}}`);
+    }} else {{
+      praiseBannerEl.textContent = `🎉 ${{praise}}`;
+      speakHu(praise);
+    }}
 
     currentIndex++;
     updateUIState();
@@ -888,7 +1015,7 @@ def render_visual_abc_html(
       for (let i = event.resultIndex; i < event.results.length; i++) {{
         const transcript = event.results[i][0].transcript;
         heardPillEl.textContent = `🎤 Ezt hallottam: „${{transcript.trim()}}”`;
-        if (matchesTarget(transcript, cur)) {{
+        if (matchesTarget(transcript, cur, currentIndex)) {{
           flipCurrentCard();
           break;
         }}
@@ -933,6 +1060,25 @@ def render_visual_abc_html(
     }}
   }}
 
+  function switchMode(newMode) {{
+    currentMode = newMode;
+    syncLettersForMode();
+    btnModeLetters.classList.toggle('active', newMode === 'letters');
+    btnModeLetters.setAttribute('aria-pressed', String(newMode === 'letters'));
+    btnModeWords.classList.toggle('active', newMode === 'words');
+    btnModeWords.setAttribute('aria-pressed', String(newMode === 'words'));
+    currentIndex = 0;
+    flippedSet = new Set();
+    pickRandomWords();
+    praiseBannerEl.textContent = newMode === 'words'
+      ? '🖼️ Szótanulás: kezdjük az A betűvel!'
+      : '🌟 Kezdjük az A betűvel!';
+    buildGrid();
+  }}
+
+  btnModeLetters.addEventListener('click', () => switchMode('letters'));
+  btnModeWords.addEventListener('click', () => switchMode('words'));
+
   btnMic.addEventListener('click', startMic);
   btnReveal.addEventListener('click', flipCurrentCard);
   btnHint.addEventListener('click', () => {{
@@ -943,18 +1089,21 @@ def render_visual_abc_html(
   btnMute.addEventListener('click', () => {{
     soundEnabled = !soundEnabled;
     btnMute.textContent = soundEnabled ? '🔔 Hang: Be' : '🔕 Hang: Ki';
-    if (!soundEnabled && 'speechSynthesis' in window) {{
-      window.speechSynthesis.cancel();
+    if (!soundEnabled) {{
+      const synth = getSpeechSynthesis();
+      if (synth) synth.cancel();
     }}
   }});
   btnReset.addEventListener('click', () => {{
     currentIndex = 0;
     flippedSet = new Set();
+    pickRandomWords();
     praiseBannerEl.textContent = '🌟 Kezdjük elölről az A betűvel!';
     heardPillEl.textContent = isListening ? '🎤 Figyelek, mondd a betűt!' : '🎤 Még nem hallgatok';
     buildGrid();
   }});
 
+  pickRandomWords();
   buildGrid();
 </script>
 </body>
