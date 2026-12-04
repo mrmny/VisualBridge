@@ -1,9 +1,10 @@
-.env
-venv
-__pycache__
+__pycache__/
+venv/
+visualbridge.egg-info/
 
 arasaac_cache.json
 
 agents.md
 devplan.md
 skills.md
+
