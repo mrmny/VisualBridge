@@ -1,12 +1,18 @@
 # HU: Fő Streamlit alkalmazás modul a VisualBridge-hez
 # EN: Main Streamlit application module for VisualBridge
+import logging
+import os
+
 import streamlit as st
 import streamlit.components.v1 as components
-import os
 from dotenv import load_dotenv
+
 from agents import VisualBridgeAgent
-from skills import generate_non_verbal_quiz
 from i18n import TranslationManager
+from skills import generate_non_verbal_quiz
+from visual_abc import render_visual_abc_html
+
+logger = logging.getLogger(__name__)
 
 # HU: Beolvassuk a .env fájlt
 # EN: Load the .env file
@@ -76,8 +82,8 @@ def embed_local_images(content):
                 ext = os.path.splitext(relative_path)[1].lower()
                 mime = get_image_mime_type(ext)
                 return f"![{alt_text}](data:{mime};base64,{encoded_string})"
-            except Exception:
-                pass
+            except OSError as exc:
+                logger.warning("Failed to embed local image %s: %s", full_path, exc)
         return match.group(0)
 
     return re.sub(pattern, replace_match, content)
@@ -120,7 +126,7 @@ def show_history_dialog(lang):
 st.sidebar.subheader(_("🧭 Navigáció"))
 selected_mode = st.sidebar.radio(
     _("Válasszon funkciót:"),
-    options=["VisualBridge", "Text Simplifier"],
+    options=["VisualBridge", "Text Simplifier", "Vizuális ABC"],
     format_func=lambda x: _(x),
     key="sidebar_nav"
 )
@@ -551,6 +557,7 @@ if selected_mode == "VisualBridge":
                     if st.session_state.user_api_key.strip():
                         st.session_state.api_key_valid = True
                 except Exception as e:
+                    logger.exception("Pipeline processing failed")
                     if st.session_state.user_api_key.strip():
                         st.session_state.api_key_valid = False
                     error_msg = _("Hiba történt a feldolgozás során: {e}").format(e=e)
@@ -607,7 +614,7 @@ if selected_mode == "VisualBridge":
                 <script>
                     document.getElementById('speak-btn').addEventListener('click', function() {{
                         window.speechSynthesis.cancel();
-                        var utterance = new SpeechSynthesisUtterance({repr(sentence_text)});
+                        var utterance = new SpeechSynthesisUtterance({sentence_text!r});
                         var speechLang = '{speech_lang}';
                         utterance.lang = speechLang;
                         utterance.rate = {speech_rate};
@@ -855,14 +862,13 @@ elif selected_mode == "Text Simplifier":
             type="password",
             key="page_api_key_input"
         )
-        if st.button(_("Kulcs mentése"), key="btn_save_page_key", type="primary"):
-            if page_api_key_input.strip():
-                import time
-                st.session_state.user_api_key = page_api_key_input
-                st.session_state.api_key_valid = None
-                st.session_state.key_expiry_time = time.time() * 1000 + 30 * 60 * 1000
-                st.session_state.agent.update_api_key(page_api_key_input)
-                st.rerun()
+        if st.button(_("Kulcs mentése"), key="btn_save_page_key", type="primary") and page_api_key_input.strip():
+            import time
+            st.session_state.user_api_key = page_api_key_input
+            st.session_state.api_key_valid = None
+            st.session_state.key_expiry_time = time.time() * 1000 + 30 * 60 * 1000
+            st.session_state.agent.update_api_key(page_api_key_input)
+            st.rerun()
     else:
         if "simplifier_input" not in st.session_state:
             st.session_state.simplifier_input = ""
@@ -883,6 +889,7 @@ elif selected_mode == "Text Simplifier":
                     st.session_state.simplified_result = simplified_sentences
                     st.success(_("Sikeres egyszerűsítés!"))
                 except Exception as e:
+                    logger.exception("Text simplification failed")
                     st.error(_("Hiba történt a feldolgozás során: {e}").format(e=e))
 
         if "simplified_result" in st.session_state and st.session_state.simplified_result:
@@ -927,7 +934,7 @@ elif selected_mode == "Text Simplifier":
                 <script>
                     document.getElementById('speak-btn-simp-{idx}').addEventListener('click', function() {{
                         window.speechSynthesis.cancel();
-                        var utterance = new SpeechSynthesisUtterance({repr(sentence_text)});
+                        var utterance = new SpeechSynthesisUtterance({sentence_text!r});
                         var speechLang = '{speech_lang}';
                         utterance.lang = speechLang;
                         utterance.rate = {speech_rate};
@@ -961,6 +968,61 @@ elif selected_mode == "Text Simplifier":
             st.subheader(_("Másolható egyszerűsített szöveg"))
             combined_text = "\n".join(st.session_state.simplified_result)
             st.text_area("", value=combined_text, height=150, key="copyable_simplified_output")
+
+
+elif selected_mode == "Vizuális ABC":
+    st.markdown(f"""
+    <div class="banner">
+        <h1>{_('🔤 Vizuális ABC')}</h1>
+        <p>{_('Játékos magyar betűtanulás – jelenleg csak magyarul elérhető.')}</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    if lang_code != "hu":
+        st.info(_("A Vizuális ABC modul jelenleg csak magyar nyelven érhető el."))
+
+    foreign_keys = ("abc_include_q", "abc_include_w", "abc_include_x", "abc_include_y")
+    for fk in foreign_keys:
+        if fk not in st.session_state:
+            st.session_state[fk] = False
+    if "abc_include_all_foreign" not in st.session_state:
+        st.session_state.abc_include_all_foreign = False
+
+    def _on_toggle_all_foreign():
+        val = st.session_state.abc_include_all_foreign
+        for fk in foreign_keys:
+            st.session_state[fk] = val
+
+    def _on_toggle_single_foreign():
+        st.session_state.abc_include_all_foreign = all(
+            st.session_state[fk] for fk in foreign_keys
+        )
+
+    with st.container(border=True):
+        col_all, col_q, col_w, col_x, col_y = st.columns([2.4, 1, 1, 1, 1])
+        with col_all:
+            st.toggle(
+                "Idegen betűk (Q, W, X, Y) – mind ki/be",
+                key="abc_include_all_foreign",
+                on_change=_on_toggle_all_foreign,
+            )
+        with col_q:
+            st.checkbox("Q", key="abc_include_q", on_change=_on_toggle_single_foreign)
+        with col_w:
+            st.checkbox("W", key="abc_include_w", on_change=_on_toggle_single_foreign)
+        with col_x:
+            st.checkbox("X", key="abc_include_x", on_change=_on_toggle_single_foreign)
+        with col_y:
+            st.checkbox("Y", key="abc_include_y", on_change=_on_toggle_single_foreign)
+
+    abc_html = render_visual_abc_html(
+        speech_rate=speech_rate,
+        include_q=st.session_state.abc_include_q,
+        include_w=st.session_state.abc_include_w,
+        include_x=st.session_state.abc_include_x,
+        include_y=st.session_state.abc_include_y,
+    )
+    components.html(abc_html, height=1150, scrolling=True)
 
 
 

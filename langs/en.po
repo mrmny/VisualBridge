@@ -183,3 +183,15 @@ msgstr "Enter Gemini API key here:"
 
 msgid "Kulcs mentése"
 msgstr "Save key"
+
+msgid "Vizuális ABC"
+msgstr "Visual ABC (Hungarian only)"
+
+msgid "🔤 Vizuális ABC"
+msgstr "🔤 Visual ABC"
+
+msgid "Játékos magyar betűtanulás – jelenleg csak magyarul elérhető."
+msgstr "Playful Hungarian alphabet learning – currently only available in Hungarian."
+
+msgid "A Vizuális ABC modul jelenleg csak magyar nyelven érhető el."
+msgstr "The Visual ABC module is currently only available in Hungarian."

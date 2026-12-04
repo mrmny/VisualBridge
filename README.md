@@ -96,7 +96,7 @@ source venv/bin/activate
 #### Step 3: Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 #### Step 4: Configuration
@@ -138,10 +138,10 @@ Open `http://localhost:8501` in your browser.
 
 #### Running Tests
 
-We maintain a comprehensive unit test suite in `test_app.py` covering mock simplification logic, API fallbacks, translation parsing, and quiz generation. Run the tests inside your activated virtual environment:
+We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, and Visual ABC. Run the tests inside your activated virtual environment:
 
 ```bash
-python3 -m unittest test_app.py
+python3 -m unittest discover -s tests -v
 ```
 
 #### Running the Agent CLI
@@ -247,7 +247,7 @@ source venv/bin/activate
 #### 3. lépés: Telepítse a függőségeket
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 #### 4. lépés: Környezeti változók beállítása
@@ -283,10 +283,10 @@ Nyissa meg a böngészőjében a `http://localhost:8501` címet.
 
 #### Tesztek futtatása
 
-Az automatizált unit tesztek futtatása a `test_app.py` fájlban az aktivált virtuális környezeten belül:
+Az automatizált unit tesztek futtatása a `tests/` mappában az aktivált virtuális környezeten belül:
 
 ```bash
-python3 -m unittest test_app.py
+python3 -m unittest discover -s tests -v
 ```
 
 #### Ágens CLI futtatása

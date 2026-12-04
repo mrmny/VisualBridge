@@ -1,10 +1,11 @@
-import unittest
 import os
-from unittest.mock import patch, MagicMock
+import unittest
+
+from agents import VisualBridgeAgent
 
 # Import the modules under test
 from skills import fetch_pictogram_by_keyword, generate_non_verbal_quiz
-from agents import VisualBridgeAgent
+
 
 class TestVisualBridgeSkills(unittest.TestCase):
     """

@@ -85,7 +85,7 @@ source venv/bin/activate
 ### Step 3: Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ### Step 4: Configuration
@@ -130,10 +130,10 @@ Open `http://localhost:8501` in your browser.
 
 ### Running Tests
 
-We maintain a comprehensive unit test suite in `test_app.py` covering mock simplification logic, API fallbacks, translation parsing, and quiz generation. Run the tests inside your activated virtual environment:
+We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, and Visual ABC. Run the tests inside your activated virtual environment:
 
 ```bash
-python3 -m unittest test_app.py
+python3 -m unittest discover -s tests -v
 ```
 
 ### Running the Agent CLI

@@ -1,4 +1,4 @@
-# VisualBridge – Vizuális Akadálymentesítő Asszisztens
+# VisualBridge – Vizuális akadálymentesítő asszisztens
 
 ![Python 3.10+](assets/badges/python-3.10+-blue.svg)
 ![Streamlit](assets/badges/Streamlit-App-red.svg)
@@ -6,10 +6,10 @@
 
 A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogatja az autizmus spektrumzavarral (ASD), beszédfogyatékossággal és sajátos nevelési igényű (SNI) gyermekek oktatását. Az összetett oktatási szövegeket **könnyen érthető kommunikációvá** (tőmondatokká) alakítja, majd ezeket szabványosított vizuális piktogramokhoz társítja, így hidat képezve a non-verbális és vizuális tanulók számára.
 
-## Fő Funkciók
+## Fő funkciók
 
 1. **Szöveg-egyszerűsítő ágens (ADK-alapú)**: A Google Agent Development Kit (ADK) keretrendszert és a legújabb `gemini-3.5-flash` modellt használja az összetett mondatok egyszerű, időrendi tőmondatokká (könnyen érthető kommunikáció) alakítására.
-2. **MCP Szerver integráció**: Helyi Model Context Protocol (MCP) szervert tartalmaz a képességek (piktogram leképezés, kvíz generálás) szabványos kiszolgálására.
+2. **MCP szerver integráció**: Helyi Model Context Protocol (MCP) szervert tartalmaz a képességek (piktogram leképezés, kvíz generálás) szabványos kiszolgálására.
 3. **Beépített biztonsági szűrők (Security)**: A tartalom szűrése és a biztonsági beállítások közvetlenül az ADK ágens szintjén vannak konfigurálva.
 4. **Ágens CLI**: Parancssori felület (`cli.py`) az ágens gyors és önálló terminál alapú tesztelésére és futtatására.
 5. **ARASAAC API és Cache**: Közvetlen kapcsolat az ARASAAC szimbólumtárral, kiegészítve helyi JSON gyorsítótárral a hálózati terhelés csökkentésére.
@@ -87,7 +87,7 @@ source venv/bin/activate
 ### 3. lépés: Telepítse a függőségeket
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ### 4. lépés: Környezeti változók beállítása
@@ -130,10 +130,10 @@ Nyissa meg a böngészőjében a `http://localhost:8501` címet.
 
 ### Tesztek futtatása
 
-Az automatizált unit tesztek futtatása a `test_app.py` fájlban az aktivált virtuális környezeten belül:
+Az automatizált unit tesztek futtatása a `tests/` mappában az aktivált virtuális környezeten belül:
 
 ```bash
-python3 -m unittest test_app.py
+python3 -m unittest discover -s tests -v
 ```
 
 ### Ágens CLI futtatása
@@ -144,7 +144,7 @@ Futtassa az ágenst közvetlenül a terminálból:
 python3 cli.py --text "Az autó megy. A busz megáll." --lang hu
 ```
 
-### MCP Szerver indítása
+### MCP szerver indítása
 
 Indítsa el a Model Context Protocol (MCP) szervert:
 
