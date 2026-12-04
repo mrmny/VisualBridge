@@ -10,6 +10,7 @@ from agents import VisualBridgeAgent
 from i18n import TranslationManager
 from skills import generate_non_verbal_quiz
 from visual_abc import render_visual_abc_html
+from visual_matek import render_visual_matek_html
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +126,7 @@ def show_history_dialog(lang):
 st.sidebar.subheader(_("🧭 Navigáció"))
 selected_mode = st.sidebar.radio(
     _("Válasszon funkciót:"),
-    options=["VisualBridge", "Text Simplifier", "Vizuális ABC"],
+    options=["VisualBridge", "Text Simplifier", "Vizuális ABC", "Vizuális MATEK"],
     format_func=lambda x: _(x),
     key="sidebar_nav"
 )
@@ -1022,6 +1023,47 @@ elif selected_mode == "Vizuális ABC":
         include_y=st.session_state.abc_include_y,
     )
     st.iframe(abc_html, height=1150)
+
+
+elif selected_mode == "Vizuális MATEK":
+    st.markdown(f"""
+    <div class="banner">
+        <h1>{_('🔢 Vizuális MATEK')}</h1>
+        <p>{_('4 alapművelet (0–100) és interaktív szorzótábla gyakorlása – jelenleg csak magyarul elérhető.')}</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    if lang_code != "hu":
+        st.info(_("A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."))
+
+    with st.container(border=True):
+        col_range, col_table = st.columns(2)
+        with col_range:
+            matek_max_val = st.slider(
+                "Számkör felső határa (0-tól):",
+                min_value=10,
+                max_value=100,
+                value=20,
+                step=5,
+                key="matek_max_val",
+            )
+        with col_table:
+            matek_table_size = st.slider(
+                "Szorzótábla mérete (N × N):",
+                min_value=10,
+                max_value=20,
+                value=10,
+                step=1,
+                key="matek_table_size",
+            )
+
+    matek_html = render_visual_matek_html(
+        speech_rate=speech_rate,
+        max_val=matek_max_val,
+        table_size=matek_table_size,
+    )
+    iframe_height = 680 if matek_table_size <= 10 else 1080
+    st.iframe(matek_html, height=iframe_height)
 
 
 

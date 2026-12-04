@@ -195,3 +195,15 @@ msgstr "Playful Hungarian alphabet learning – currently only available in Hung
 
 msgid "A Vizuális ABC modul jelenleg csak magyar nyelven érhető el."
 msgstr "The Visual ABC module is currently only available in Hungarian."
+
+msgid "Vizuális MATEK"
+msgstr "Visual MATH (Hungarian only)"
+
+msgid "🔢 Vizuális MATEK"
+msgstr "🔢 Visual MATH"
+
+msgid "4 alapművelet (0–100) és interaktív szorzótábla gyakorlása – jelenleg csak magyarul elérhető."
+msgstr "4 basic math operations (0–100) and interactive multiplication table – currently only available in Hungarian."
+
+msgid "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
+msgstr "The Visual MATH module is currently only available in Hungarian."

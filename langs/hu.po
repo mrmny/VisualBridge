@@ -195,3 +195,15 @@ msgstr "Játékos magyar betűtanulás – jelenleg csak magyarul elérhető."
 
 msgid "A Vizuális ABC modul jelenleg csak magyar nyelven érhető el."
 msgstr "A Vizuális ABC modul jelenleg csak magyar nyelven érhető el."
+
+msgid "Vizuális MATEK"
+msgstr "Vizuális MATEK (csak magyarul)"
+
+msgid "🔢 Vizuális MATEK"
+msgstr "🔢 Vizuális MATEK"
+
+msgid "4 alapművelet (0–100) és interaktív szorzótábla gyakorlása – jelenleg csak magyarul elérhető."
+msgstr "4 alapművelet (0–100) és interaktív szorzótábla gyakorlása – jelenleg csak magyarul elérhető."
+
+msgid "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
+msgstr "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
