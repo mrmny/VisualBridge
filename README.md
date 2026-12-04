@@ -27,6 +27,8 @@
 6. **Native Text-to-Speech (TTS)**: Web Speech API integration for English and Hungarian voices.
 7. **Bilingual Localization (i18n)**: Fully localized interface in English and Hungarian managed dynamically via `.po` files.
 8. **Agent CLI**: A command-line interface (`cli.py`) allowing quick terminal-based testing and usage of the ADK agent.
+9. **Visual ABC (Hungarian only)**: Playful Hungarian alphabet module with `Betűtanulás` (letter learning) and `Szótanulás` (initial-letter words) modes, optional `Q, W, X, Y` toggles, speech recognition, plaster-crumble card flips, and spoken praise.
+10. **Visual MATH (Hungarian only)**: 4 basic operations (addition, non-negative subtraction, exact division, visual dot helper) configurable from 0–20 up to 100, plus an interactive 10×10 / 20×20 multiplication table trainer.
 
 ---
 
@@ -69,6 +71,8 @@ graph TD
 - **`cli.py`**: Command-line interface for the ADK agent.
 - **`skills.py`**: Integrates external capabilities such as the ARASAAC API, cache management, and quiz logic.
 - **`i18n.py`**: Pure Python translation catalog parser and lookup manager.
+- **`visual_abc.py`**: Interactive Hungarian Visual ABC letter and word learning module.
+- **`visual_matek.py`**: Interactive Visual MATH basic operations and multiplication table module.
 - **`langs/`**: Holds translation catalogs (`en.po`, `hu.po`).
 
 ---
@@ -178,6 +182,8 @@ A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogat
 6. **Interaktív szövegértési kvízek**: Vizuális kvízkérdéseket generál a megértés ellenőrzésére.
 7. **Beépített hangfelolvasó (TTS)**: A böngésző natív hangszintetizátorát használja mindkét nyelven.
 8. **Kétnyelvű lokalizáció (i18n)**: Teljesen kétnyelvű felület (magyar és angol), `.po` fájlok segítségével.
+9. **Vizuális ABC (jelenleg csak magyarul)**: Játékos magyar ábécé-tanuló modul (`Betűtanulás` és `Szótanulás` módokkal, választható `Q, W, X, Y` betűkkel, mikrofon-felismeréssel, lehulló vakolatos kártyafordítással és hangos dicsérettel).
+10. **Vizuális MATEK (jelenleg csak magyarul)**: 4 alapművelet (összeadás, kivonás 0-ig, egész osztás, vizuális pötty-súgó) beállítható 0–20/100 számkörrel, valamint interaktív 10×10 / 20×20-as szorzótábla-gyakorlóval.
 
 ---
 
@@ -222,6 +228,8 @@ A projekt fájlstruktúrája és szerepkörei:
 - **`cli.py`**: Parancssori felület az ágens közvetlen indításához.
 - **`skills.py`**: Programozott képességek (ARASAAC API hívás, kvíz generálás, gyorsítótár kezelés).
 - **`i18n.py`**: Tisztán Pythonban megírt fordításkezelő, amely beolvassa a nyelvi `.po` fájlokat.
+- **`visual_abc.py`**: A Vizuális ABC interaktív betű- és szótanuló modulja.
+- **`visual_matek.py`**: A Vizuális MATEK alapművelet- és szorzótábla-gyakorló modulja.
 - **`langs/`**: A nyelvi fájlokat tartalmazó mappa (`en.po`, `hu.po`).
 
 ---

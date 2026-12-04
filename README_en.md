@@ -16,6 +16,8 @@
 6. **Native Text-to-Speech (TTS)**: Web Speech API integration for English and Hungarian voices.
 7. **Bilingual Localization (i18n)**: Fully localized interface in English and Hungarian managed dynamically via `.po` files.
 8. **Agent CLI**: A command-line interface (`cli.py`) allowing quick terminal-based testing and usage of the ADK agent.
+9. **Visual ABC (Hungarian only)**: Playful Hungarian alphabet module with `Betűtanulás` (letter learning) and `Szótanulás` (initial-letter words) modes, optional `Q, W, X, Y` toggles, speech recognition, plaster-crumble card flips, and spoken praise.
+10. **Visual MATH (Hungarian only)**: 4 basic operations (addition, non-negative subtraction, exact division, visual dot helper) configurable from 0–20 up to 100, plus an interactive 10×10 / 20×20 multiplication table trainer.
 
 ---
 
@@ -58,6 +60,8 @@ graph TD
 - **`cli.py`**: Command-line interface for the ADK agent.
 - **`skills.py`**: Integrates external capabilities such as the ARASAAC API, cache management, and quiz logic.
 - **`i18n.py`**: Pure Python translation catalog parser and lookup manager.
+- **`visual_abc.py`**: Interactive Hungarian Visual ABC letter and word learning module.
+- **`visual_matek.py`**: Interactive Visual MATH basic operations and multiplication table module.
 - **`langs/`**: Holds translation catalogs (`en.po`, `hu.po`).
 
 ---
