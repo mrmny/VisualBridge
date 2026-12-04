@@ -4,7 +4,6 @@ import logging
 import os
 
 import streamlit as st
-import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
 from agents import VisualBridgeAgent
@@ -648,7 +647,7 @@ if selected_mode == "VisualBridge":
                     }});
                 </script>
                 """
-                components.html(card_html, height=95)
+                st.iframe(card_html, height=95)
 
                 # HU: Kirakjuk egymás mellé a mondathoz tartozó piktogramokat hangfelolvasással
                 # EN: Place pictograms side-by-side below the sentence with click-to-speak
@@ -746,7 +745,7 @@ if selected_mode == "VisualBridge":
                     </script>
                     """
                     height = 185 if len(tokens) <= 4 else 360
-                    components.html(pics_html, height=height)
+                    st.iframe(pics_html, height=height)
                 st.write("---")
 
             # HU: ---------------- INTERAKTÍV KVÍZ SZAKASZ ----------------
@@ -830,7 +829,7 @@ if selected_mode == "VisualBridge":
                         }}
                     </script>
                     """
-                    components.html(quiz_card_html, height=160)
+                    st.iframe(quiz_card_html, height=160)
 
                     # HU: Ha a gyermek rákattint a gombra (a gomb felirata fordított)
                     # EN: Triggered when child clicks answer button (translated label)
@@ -962,7 +961,7 @@ elif selected_mode == "Text Simplifier":
                     }});
                 </script>
                 """
-                components.html(card_html, height=95)
+                st.iframe(card_html, height=95)
 
             st.write("---")
             st.subheader(_("Másolható egyszerűsített szöveg"))
@@ -1022,7 +1021,7 @@ elif selected_mode == "Vizuális ABC":
         include_x=st.session_state.abc_include_x,
         include_y=st.session_state.abc_include_y,
     )
-    components.html(abc_html, height=1150, scrolling=True)
+    st.iframe(abc_html, height=1150)
 
 
 
@@ -1324,4 +1323,4 @@ if expiry_time > 0.0:
     }}
     </script>
     """
-    components.html(js_code, height=0, width=0)
+    st.iframe(js_code, height=1, width=1)
