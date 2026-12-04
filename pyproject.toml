@@ -9,6 +9,7 @@ description = "VisualBridge - Visual accessibility and interactive learning assi
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "Deprecated",
     "fastmcp",
     "google-adk>=1.0.0",
     "google-genai",
