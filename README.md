@@ -97,6 +97,8 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
+# vagy uv használatával / or using uv:
+uv sync
 ```
 
 #### Step 4: Configuration
@@ -248,6 +250,8 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
+# vagy uv használatával / or using uv:
+uv sync
 ```
 
 #### 4. lépés: Környezeti változók beállítása

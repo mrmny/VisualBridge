@@ -86,6 +86,8 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
+# or using uv:
+uv sync
 ```
 
 ### Step 4: Configuration

@@ -692,16 +692,24 @@ def render_visual_abc_html(
   const btnMute = document.getElementById('btn-mute');
   const btnReset = document.getElementById('btn-reset');
 
+  function getSpeechSynthesis() {{
+    try {{
+      if (window.parent && window.parent.speechSynthesis) return window.parent.speechSynthesis;
+    }} catch (e) {{}}
+    return window.speechSynthesis || null;
+  }}
+
   function speakHu(text) {{
-    if (!soundEnabled || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+    const synth = getSpeechSynthesis();
+    if (!soundEnabled || !synth) return;
+    synth.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'hu-HU';
     utter.rate = SPEECH_RATE;
-    const voices = window.speechSynthesis.getVoices();
+    const voices = synth.getVoices();
     const huVoice = voices.find(v => v.lang.toLowerCase().startsWith('hu'));
     if (huVoice) utter.voice = huVoice;
-    window.speechSynthesis.speak(utter);
+    synth.speak(utter);
   }}
 
   function normalizeTranscript(txt) {{
@@ -837,10 +845,19 @@ def render_visual_abc_html(
     updateUIState();
   }}
 
+  function getSpeechRecognitionCtor() {{
+    try {{
+      if (window.parent && (window.parent.SpeechRecognition || window.parent.webkitSpeechRecognition)) {{
+        return window.parent.SpeechRecognition || window.parent.webkitSpeechRecognition;
+      }}
+    }} catch (e) {{}}
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }}
+
   function startMic() {{
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const SpeechRec = getSpeechRecognitionCtor();
     if (!SpeechRec) {{
-      heardPillEl.textContent = '⚠️ A böngésző nem támogatja a mikrofont – használd a „Kimondtam / Mutasd!” gombot!';
+      heardPillEl.textContent = '⚠️ A böngésző nem támogatja a mikrofont (Chrome/Edge ajánlott) – használd a „Kimondtam / Mutasd!” gombot!';
       return;
     }}
 
@@ -879,11 +896,23 @@ def render_visual_abc_html(
     }};
 
     recognition.onerror = (event) => {{
-      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {{
+      const err = event.error || 'unknown';
+      if (err === 'not-allowed' || err === 'service-not-allowed') {{
         isListening = false;
         btnMic.classList.remove('listening');
         btnMic.textContent = '🎙️ Mikrofon indítása';
-        heardPillEl.textContent = '⚠️ Mikrofon engedély megtagadva – használd a „Kimondtam / Mutasd!” gombot!';
+        heardPillEl.textContent = '⚠️ Mikrofon engedély megtagadva – engedélyezd a böngészőben, vagy használd a „Kimondtam / Mutasd!” gombot!';
+      }} else if (err === 'audio-capture') {{
+        isListening = false;
+        btnMic.classList.remove('listening');
+        btnMic.textContent = '🎙️ Mikrofon indítása';
+        heardPillEl.textContent = '⚠️ Nem található mikrofon eszköz – használd a „Kimondtam / Mutasd!” gombot!';
+      }} else if (err === 'network') {{
+        heardPillEl.textContent = '⚠️ Hálózati hiba a hangfelismerésnél (Chrome/Edge online beszédfelismerés szükséges).';
+      }} else if (err === 'no-speech') {{
+        heardPillEl.textContent = '🎤 Nem hallottam beszédet, próbáld hangosabban!';
+      }} else if (err !== 'aborted') {{
+        heardPillEl.textContent = `⚠️ Hangfelismerési hiba (${{err}}) – használd a „Kimondtam / Mutasd!” gombot!`;
       }}
     }};
 

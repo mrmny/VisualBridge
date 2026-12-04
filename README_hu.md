@@ -88,6 +88,8 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
+# vagy uv használatával:
+uv sync
 ```
 
 ### 4. lépés: Környezeti változók beállítása
