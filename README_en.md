@@ -76,6 +76,7 @@ graph TD
 ### Step 1: Clone the repository and navigate to the project directory
 
 ```bash
+git clone https://github.com/mrmny/VisualBridge.git
 cd VisualBridge
 ```
 
@@ -111,7 +112,7 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 > [!IMPORTANT]
 > **API Key Requirements and Compatibility:**
 >
-> - **VisualBridge (Main feature):** Can run without an API key (**Mock/Simulation mode**), using preconfigured templates and basic client-side analysis to fetch pictograms.
+> - **VisualBridge (Main feature), Visual ABC & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC and Visual MATH run completely locally in the browser).
 > - **Text Simplifier:** This dedicated feature **strictly requires a valid Google Gemini API key**.
 > - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
 >
@@ -136,7 +137,7 @@ Open `http://localhost:8501` in your browser.
 
 ### Running Tests
 
-We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, and Visual ABC. Run the tests inside your activated virtual environment:
+We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, Visual ABC, and Visual MATH. Run the tests inside your activated virtual environment:
 
 ```bash
 python3 -m unittest discover -s tests -v

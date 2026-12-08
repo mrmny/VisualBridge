@@ -87,7 +87,8 @@ graph TD
 #### Step 1: Clone the repository and navigate to the project directory
 
 ```bash
-cd 202606
+git clone https://github.com/mrmny/VisualBridge.git
+cd VisualBridge
 ```
 
 #### Step 2: Set up a virtual environment
@@ -101,7 +102,7 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
-# vagy uv használatával / or using uv:
+# or using uv:
 uv sync
 ```
 
@@ -120,8 +121,11 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 ```
 
 > [!IMPORTANT]
-> **Only Google Gemini API keys are supported!**
-> Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
+> **API Key Requirements and Compatibility:**
+>
+> - **VisualBridge (Main feature), Visual ABC & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC and Visual MATH run completely locally in the browser).
+> - **Text Simplifier:** This dedicated feature **strictly requires a valid Google Gemini API key**.
+> - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
 >
 > **How to get a free Gemini API key?**
 > You can obtain an API key for free (with generous free-tier limits) at [Google AI Studio](https://aistudio.google.com/).
@@ -144,7 +148,7 @@ Open `http://localhost:8501` in your browser.
 
 #### Running Tests
 
-We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, and Visual ABC. Run the tests inside your activated virtual environment:
+We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, Visual ABC, and Visual MATH. Run the tests inside your activated virtual environment:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -241,10 +245,11 @@ A projekt fájlstruktúrája és szerepkörei:
 - Python 3.10 vagy újabb
 - Telepített pip
 
-#### 1. lépés: Másolja be a projekt mappájába
+#### 1. lépés: Klónozza a tárolót és lépjen be a projekt mappájába
 
 ```bash
-cd 202606
+git clone https://github.com/mrmny/VisualBridge.git
+cd VisualBridge
 ```
 
 #### 2. lépés: Hozzon létre egy virtuális környezetet
@@ -258,7 +263,7 @@ source venv/bin/activate
 
 ```bash
 pip install -e .
-# vagy uv használatával / or using uv:
+# vagy uv használatával:
 uv sync
 ```
 
@@ -276,8 +281,15 @@ Nyissa meg a `.env` fájlt, és adja meg a Gemini API kulcsát:
 GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 ```
 
-**Megjegyzés:**
-> Ha a `GEMINI_API_KEY` üresen marad, az alkalmazás automatikusan **szimulációs (mock) módba** lép és a sablonokból dolgozik.
+> [!IMPORTANT]
+> **API kulcs követelmények és kompatibilitás:**
+>
+> - **VisualBridge (Fő funkció), Vizuális ABC és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC és a Vizuális MATEK pedig teljesen helyben fut).
+> - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
+> - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
+>
+> **Hogyan szerezhet ingyenes Gemini API kulcsot?**
+> Látogasson el a [Google AI Studio](https://aistudio.google.com/) oldalára, ahol ingyenesen vagy rendkívül kedvező feltételekkel generálhat saját API kulcsot.
 
 ---
 

@@ -75,9 +75,10 @@ A projekt fájlstruktúrája és szerepkörei:
 - Python 3.10 vagy újabb
 - Telepített pip
 
-### 1. lépés: Másolja be a projekt mappájába
+### 1. lépés: Klónozza a tárolót és lépjen be a projekt mappájába
 
 ```bash
+git clone https://github.com/mrmny/VisualBridge.git
 cd VisualBridge
 ```
 
@@ -113,7 +114,7 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 > [!IMPORTANT]
 > **API kulcs követelmények és kompatibilitás:**
 >
-> - **VisualBridge (Fő funkció):** Működik API kulcs nélkül is (**szimulációs/mock módban**), ahol előre definiált sablonokból és alapszintű elemzéssel végzi a piktogram leképezést.
+> - **VisualBridge (Fő funkció), Vizuális ABC és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC és a Vizuális MATEK pedig teljesen helyben fut).
 > - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
 > - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
 >
