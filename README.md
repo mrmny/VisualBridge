@@ -1,8 +1,10 @@
 # VisualBridge – Vizuális Akadálymentesítő Asszisztens / Visual Accessibility Assistant
 
-![Python 3.10+](assets/badges/python-3.10+-blue.svg)
-![Streamlit](assets/badges/Streamlit-App-red.svg)
-![Gemini](assets/badges/Gemini-3.5-flash-blue.svg)
+![Python 3.10+](assets/badges/Python-3.10+.svg)
+![Streamlit](assets/badges/Streamlit-App.svg)
+![Gemini](assets/badges/Gemini-3.5-flash.svg)
+[![License: AGPLv3+](assets/badges/License-AGPLv3+.svg)](LICENSE.md)
+[![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg)](LICENC.md)
 
 ---
 
@@ -172,6 +174,21 @@ python3 mcp_server.py
 
 ---
 
+### License & Third-Party Notices
+
+Concise summary: [LICENSE.md](LICENSE.md) | Full official legal text: [LICENSE](LICENSE)
+
+- ![License: AGPLv3+](assets/badges/License-AGPLv3+.svg) **VisualBridge Source Code**: Licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. Anyone who modifies or operates a modified version over a network must make the complete corresponding source code available under the same license.
+- **Third-Party Libraries (AGPLv3+-compatible)**:
+  - ![License: Apache 2.0](assets/badges/License-Apache_2.0.svg) **Streamlit, Google ADK, Google GenAI, FastMCP, Requests** *(one-way compatible with `AGPLv3+`)*
+  - ![License: MIT](assets/badges/License-MIT.svg) **Bootstrap (`assets/bootstrap/`), MCP Python SDK, Deprecated**
+  - ![License: BSD-3-Clause](assets/badges/License-BSD-3-Clause.svg) **Starlette, python-dotenv**
+  - ![License: BSD-2-Clause](assets/badges/License-BSD-2-Clause.svg) **Sphinx**
+- ![License: CC BY-NC-SA 4.0](assets/badges/License-CC_BY-NC-SA_4.0.svg) **ARASAAC Pictograms (external API media, separate from source code)**:
+  - The pictographic symbols fetched dynamically at runtime are the property of the **Government of Aragon** and have been created by **Sergio Palao** for [**ARASAAC**](https://arasaac.org), which distributes them under the **Creative Commons License BY-NC-SA 4.0**. Because these symbols are loaded as external media assets via REST API and are not bundled as source code, their content license does not conflict with the software's `AGPL-3.0-or-later` license.
+
+---
+
 ## Magyar dokumentáció
 
 A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogatja az autizmus spektrumzavarral (ASD), beszédfogyatékossággal és sajátos nevelési igényű (SNI) gyermekek oktatását. Az összetett oktatási szövegeket **könnyen érthető kommunikációvá** (tőmondatokká) alakítja, majd ezeket szabványosított vizuális piktogramokhoz társítja, így hidat képezve a non-verbális és vizuális tanulók számára.
@@ -328,3 +345,18 @@ Indítsa el a Model Context Protocol (MCP) szervert:
 ```bash
 python3 mcp_server.py
 ```
+
+---
+
+### Licenc és harmadik féltől származó összetevők
+
+Rövid összefoglaló: [LICENC.md](LICENC.md) | Teljes hivatalos jogi szöveg: [LICENSE](LICENSE)
+
+- ![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg) **VisualBridge forráskód**: A projekt saját forráskódja a **GNU Affero General Public License v3.0 vagy újabb (`AGPL-3.0-or-later`)** alatt érhető el. Bárki, aki módosítja vagy hálózati szolgáltatásként üzemelteti a módosított változatot, köteles a forráskódot ugyanezen szabad licenc alatt elérhetővé tenni.
+- **Harmadik féltől származó szoftverkönyvtárak (AGPLv3+-kompatibilisek)**:
+  - ![Licenc: Apache 2.0](assets/badges/Licenc-Apache_2.0.svg) **Streamlit, Google ADK, Google GenAI, FastMCP, Requests** *(egyirányban kompatibilis az `AGPLv3+` licenccel)*
+  - ![Licenc: MIT](assets/badges/Licenc-MIT.svg) **Bootstrap (`assets/bootstrap/`), MCP Python SDK, Deprecated**
+  - ![Licenc: BSD-3-Clause](assets/badges/Licenc-BSD-3-Clause.svg) **Starlette, python-dotenv**
+  - ![Licenc: BSD-2-Clause](assets/badges/Licenc-BSD-2-Clause.svg) **Sphinx**
+- ![Licenc: CC BY-NC-SA 4.0](assets/badges/Licenc-CC_BY-NC-SA_4.0.svg) **ARASAAC piktogramok (külső API-tartalom, nem része a forráskódnak)**:
+  - A futásidőben az ARASAAC API-n keresztül betöltött piktogramos szimbólumok az **Aragóniai Kormány** tulajdonát képezik, **Sergio Palao** készítette őket az [**ARASAAC**](https://arasaac.org) számára, amely a **Creative Commons BY-NC-SA 4.0** (*Nevezd meg! – Ne add el! – Így add tovább!*) licenc alatt terjeszti azokat. Mivel a képek különálló külső médiatartalmak (nem beépített részei a forráskódnak), a licencük nem ütközik a szoftver `AGPL-3.0-or-later` licencével.

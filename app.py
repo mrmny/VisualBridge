@@ -223,6 +223,13 @@ with st.sidebar.expander(expander_title):
     else:
         st.warning(_("Szimulációs (Mock) mód aktív."))
 
+st.sidebar.write("---")
+st.sidebar.caption(
+    "⚖️ Kód: GNU AGPLv3+ | Piktogramok: [ARASAAC](https://arasaac.org) (Sergio Palao, Aragóniai Kormány – CC BY-NC-SA 4.0)"
+    if lang_code == "hu"
+    else "⚖️ Code: GNU AGPLv3+ | Pictograms: [ARASAAC](https://arasaac.org) (Sergio Palao, Gov. of Aragon – CC BY-NC-SA 4.0)"
+)
+
 # HU: Premium vizuális stílusok és Bootstrap beillesztése
 # EN: Premium visual styles and Bootstrap stylesheet injection
 bootstrap_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "bootstrap", "css", "bootstrap.min.css")

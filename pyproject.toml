@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "visualbridge"
-version = "0.1.0"
+version = "0.2.0"
 description = "VisualBridge - Visual accessibility and interactive learning assistant"
 readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
 requires-python = ">=3.10"
 dependencies = [
     "Deprecated",
@@ -22,7 +23,7 @@ dependencies = [
 ]
 
 [tool.setuptools]
-py-modules = ["app", "agents", "skills", "i18n", "cli", "mcp_server", "visual_abc"]
+py-modules = ["app", "agents", "skills", "i18n", "cli", "mcp_server", "visual_abc", "visual_matek"]
 
 [tool.poetry]
 package-mode = false

@@ -1,8 +1,9 @@
 # VisualBridge – Visual Accessibility Assistant
 
-![Python 3.10+](assets/badges/python-3.10+-blue.svg)
-![Streamlit](assets/badges/Streamlit-App-red.svg)
-![Gemini](assets/badges/Gemini-3.5-flash-blue.svg)
+![Python 3.10+](assets/badges/Python-3.10+.svg)
+![Streamlit](assets/badges/Streamlit-App.svg)
+![Gemini](assets/badges/Gemini-3.5-flash.svg)
+[![License: AGPLv3+](assets/badges/License-AGPLv3+.svg)](LICENSE.md)
 
 **VisualBridge** is a visual accessibility application designed to support the education of children with Autism Spectrum Disorder (ASD), speech impairments, and special educational needs (SEN / SNI). By translating complex text into Easy-to-Read Communication (simplified sentences) and mapping them to standardized visual pictograms, VisualBridge builds a bridge of understanding for non-verbal and visual learners.
 
@@ -158,3 +159,18 @@ Start the Model Context Protocol (MCP) server using the stdio transport:
 ```bash
 python3 mcp_server.py
 ```
+
+---
+
+## License & Third-Party Notices
+
+Concise summary: [LICENSE.md](LICENSE.md) | Full official legal text: [LICENSE](LICENSE)
+
+- ![License: AGPLv3+](assets/badges/License-AGPLv3+.svg) **VisualBridge Source Code**: Licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. Anyone who modifies or operates a modified version over a network must make the complete corresponding source code available under the same license.
+- **Third-Party Libraries (AGPLv3+-compatible)**:
+  - ![License: Apache 2.0](assets/badges/License-Apache_2.0.svg) **Streamlit, Google ADK, Google GenAI, FastMCP, Requests** *(one-way compatible with `AGPLv3+`)*
+  - ![License: MIT](assets/badges/License-MIT.svg) **Bootstrap (`assets/bootstrap/`), MCP Python SDK, Deprecated**
+  - ![License: BSD-3-Clause](assets/badges/License-BSD-3-Clause.svg) **Starlette, python-dotenv**
+  - ![License: BSD-2-Clause](assets/badges/License-BSD-2-Clause.svg) **Sphinx**
+- ![License: CC BY-NC-SA 4.0](assets/badges/License-CC_BY-NC-SA_4.0.svg) **ARASAAC Pictograms (external API media, separate from source code)**:
+  - The pictographic symbols fetched dynamically at runtime are the property of the **Government of Aragon** and have been created by **Sergio Palao** for [**ARASAAC**](https://arasaac.org), which distributes them under the **Creative Commons License BY-NC-SA 4.0**. Because these symbols are loaded as external media assets via REST API and are not bundled as source code, their content license does not conflict with the software's `AGPL-3.0-or-later` license.

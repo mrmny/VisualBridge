@@ -1,8 +1,9 @@
 # VisualBridge – Vizuális akadálymentesítő asszisztens
 
-![Python 3.10+](assets/badges/python-3.10+-blue.svg)
-![Streamlit](assets/badges/Streamlit-App-red.svg)
-![Gemini](assets/badges/Gemini-3.5-flash-blue.svg)
+![Python 3.10+](assets/badges/Python-3.10+.svg)
+![Streamlit](assets/badges/Streamlit-App.svg)
+![Gemini](assets/badges/Gemini-3.5-flash.svg)
+[![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg)](LICENC.md)
 
 A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogatja az autizmus spektrumzavarral (ASD), beszédfogyatékossággal és sajátos nevelési igényű (SNI) gyermekek oktatását. Az összetett oktatási szövegeket **könnyen érthető kommunikációvá** (tőmondatokká) alakítja, majd ezeket szabványosított vizuális piktogramokhoz társítja, így hidat képezve a non-verbális és vizuális tanulók számára.
 
@@ -158,3 +159,18 @@ Indítsa el a Model Context Protocol (MCP) szervert:
 ```bash
 python3 mcp_server.py
 ```
+
+---
+
+## Licenc és harmadik féltől származó összetevők
+
+Rövid összefoglaló: [LICENC.md](LICENC.md) | Teljes hivatalos jogi szöveg: [LICENSE](LICENSE)
+
+- ![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg) **VisualBridge forráskód**: A projekt saját forráskódja a **GNU Affero General Public License v3.0 vagy újabb (`AGPL-3.0-or-later`)** alatt érhető el. Bárki, aki módosítja vagy hálózati szolgáltatásként üzemelteti a módosított változatot, köteles a forráskódot ugyanezen szabad licenc alatt elérhetővé tenni.
+- **Harmadik féltől származó szoftverkönyvtárak (AGPLv3+-kompatibilisek)**:
+  - ![Licenc: Apache 2.0](assets/badges/Licenc-Apache_2.0.svg) **Streamlit, Google ADK, Google GenAI, FastMCP, Requests** *(egyirányban kompatibilis az `AGPLv3+` licenccel)*
+  - ![Licenc: MIT](assets/badges/Licenc-MIT.svg) **Bootstrap (`assets/bootstrap/`), MCP Python SDK, Deprecated**
+  - ![Licenc: BSD-3-Clause](assets/badges/Licenc-BSD-3-Clause.svg) **Starlette, python-dotenv**
+  - ![Licenc: BSD-2-Clause](assets/badges/Licenc-BSD-2-Clause.svg) **Sphinx**
+- ![Licenc: CC BY-NC-SA 4.0](assets/badges/Licenc-CC_BY-NC-SA_4.0.svg) **ARASAAC piktogramok (külső API-tartalom, nem része a forráskódnak)**:
+  - A futásidőben az ARASAAC API-n keresztül betöltött piktogramos szimbólumok az **Aragóniai Kormány** tulajdonát képezik, **Sergio Palao** készítette őket az [**ARASAAC**](https://arasaac.org) számára, amely a **Creative Commons BY-NC-SA 4.0** (*Nevezd meg! – Ne add el! – Így add tovább!*) licenc alatt terjeszti azokat. Mivel a képek különálló külső médiatartalmak (nem beépített részei a forráskódnak), a licencük nem ütközik a szoftver `AGPL-3.0-or-later` licencével.
