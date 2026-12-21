@@ -30,7 +30,8 @@
 7. **Bilingual Localization (i18n)**: Fully localized interface in English and Hungarian managed dynamically via `.po` files.
 8. **Agent CLI**: A command-line interface (`cli.py`) allowing quick terminal-based testing and usage of the ADK agent.
 9. **Visual ABC (Hungarian only)**: Playful Hungarian alphabet module with `Betűtanulás` (letter learning) and `Szótanulás` (initial-letter words) modes, optional `Q, W, X, Y` toggles, speech recognition, plaster-crumble card flips, and spoken praise.
-10. **Visual MATH (Hungarian only)**: 4 basic operations (addition, non-negative subtraction, exact division, visual dot helper) configurable from 0–20 up to 100, plus an interactive 10×10 / 20×20 multiplication table trainer.
+10. **Visual WRITING (Hungarian only)**: Picture-recognition and spelling module where the child speaks what is in the picture, then spells the word letter-by-letter into `______` slots using Hungarian ABC cards with instant feedback and delete support.
+11. **Visual MATH (Hungarian only)**: 4 basic operations (addition, non-negative subtraction, exact division, visual dot helper) configurable from 0–20 up to 100, plus an interactive 10×10 / 20×20 multiplication table trainer.
 
 ---
 
@@ -74,6 +75,7 @@ graph TD
 - **`skills.py`**: Integrates external capabilities such as the ARASAAC API, cache management, and quiz logic.
 - **`i18n.py`**: Pure Python translation catalog parser and lookup manager.
 - **`visual_abc.py`**: Interactive Hungarian Visual ABC letter and word learning module.
+- **`visual_iras.py`**: Interactive Hungarian Visual WRITING picture-speech and spelling module.
 - **`visual_matek.py`**: Interactive Visual MATH basic operations and multiplication table module.
 - **`langs/`**: Holds translation catalogs (`en.po`, `hu.po`).
 
@@ -125,7 +127,7 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 > [!IMPORTANT]
 > **API Key Requirements and Compatibility:**
 >
-> - **VisualBridge (Main feature), Visual ABC & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC and Visual MATH run completely locally in the browser).
+> - **VisualBridge (Main feature), Visual ABC, Visual WRITING & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC, Visual WRITING, and Visual MATH run completely locally in the browser).
 > - **Text Simplifier:** This dedicated feature **strictly requires a valid Google Gemini API key**.
 > - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
 >
@@ -150,7 +152,7 @@ Open `http://localhost:8501` in your browser.
 
 #### Running Tests
 
-We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, Visual ABC, and Visual MATH. Run the tests inside your activated virtual environment:
+We maintain a comprehensive unit test suite in `tests/` covering mock simplification logic, API fallbacks, translation parsing, quiz generation, Visual ABC, Visual WRITING, and Visual MATH. Run the tests inside your activated virtual environment:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -204,7 +206,8 @@ A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogat
 7. **Beépített hangfelolvasó (TTS)**: A böngésző natív hangszintetizátorát használja mindkét nyelven.
 8. **Kétnyelvű lokalizáció (i18n)**: Teljesen kétnyelvű felület (magyar és angol), `.po` fájlok segítségével.
 9. **Vizuális ABC (jelenleg csak magyarul)**: Játékos magyar ábécé-tanuló modul (`Betűtanulás` és `Szótanulás` módokkal, választható `Q, W, X, Y` betűkkel, mikrofon-felismeréssel, lehulló vakolatos kártyafordítással és hangos dicsérettel).
-10. **Vizuális MATEK (jelenleg csak magyarul)**: 4 alapművelet (összeadás, kivonás 0-ig, egész osztás, vizuális pötty-súgó) beállítható 0–20/100 számkörrel, valamint interaktív 10×10 / 20×20-as szorzótábla-gyakorlóval.
+10. **Vizuális ÍRÁS (jelenleg csak magyarul)**: Képfelismerő és betűző modul – a gyerek kimondja, mi látható a képen, majd a megjelenő `______` mezőkbe sorrendben beírja a magyar ABC kártyákkal a szót azonnali visszajelzéssel és törlési lehetőséggel.
+11. **Vizuális MATEK (jelenleg csak magyarul)**: 4 alapművelet (összeadás, kivonás 0-ig, egész osztás, vizuális pötty-súgó) beállítható 0–20/100 számkörrel, valamint interaktív 10×10 / 20×20-as szorzótábla-gyakorlóval.
 
 ---
 
@@ -250,6 +253,7 @@ A projekt fájlstruktúrája és szerepkörei:
 - **`skills.py`**: Programozott képességek (ARASAAC API hívás, kvíz generálás, gyorsítótár kezelés).
 - **`i18n.py`**: Tisztán Pythonban megírt fordításkezelő, amely beolvassa a nyelvi `.po` fájlokat.
 - **`visual_abc.py`**: A Vizuális ABC interaktív betű- és szótanuló modulja.
+- **`visual_iras.py`**: A Vizuális ÍRÁS interaktív képfelismerő és szókirakó modulja.
 - **`visual_matek.py`**: A Vizuális MATEK alapművelet- és szorzótábla-gyakorló modulja.
 - **`langs/`**: A nyelvi fájlokat tartalmazó mappa (`en.po`, `hu.po`).
 
@@ -301,7 +305,7 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 > [!IMPORTANT]
 > **API kulcs követelmények és kompatibilitás:**
 >
-> - **VisualBridge (Fő funkció), Vizuális ABC és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC és a Vizuális MATEK pedig teljesen helyben fut).
+> - **VisualBridge (Fő funkció), Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK pedig teljesen helyben fut).
 > - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
 > - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
 >

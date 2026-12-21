@@ -18,7 +18,8 @@ A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogat
 7. **Beépített hangfelolvasó (TTS)**: A böngésző natív hangszintetizátorát használja mindkét nyelven.
 8. **Kétnyelvű lokalizáció (i18n)**: Teljesen kétnyelvű felület (magyar és angol), `.po` fájlok segítségével.
 9. **Vizuális ABC (jelenleg csak magyarul)**: Játékos magyar ábécé-tanuló modul (`Betűtanulás` és `Szótanulás` módokkal, választható `Q, W, X, Y` betűkkel, mikrofon-felismeréssel, lehulló vakolatos kártyafordítással és hangos dicsérettel).
-10. **Vizuális MATEK (jelenleg csak magyarul)**: 4 alapművelet (összeadás, kivonás 0-ig, egész osztás, vizuális pötty-súgó) beállítható 0–20/100 számkörrel, valamint interaktív 10×10 / 20×20-as szorzótábla-gyakorlóval.
+10. **Vizuális ÍRÁS (jelenleg csak magyarul)**: Képfelismerő és betűző modul – a gyerek kimondja, mi látható a képen, majd a megjelenő `______` mezőkbe sorrendben beírja a magyar ABC kártyákkal a szót azonnali visszajelzéssel és törlési lehetőséggel.
+11. **Vizuális MATEK (jelenleg csak magyarul)**: 4 alapművelet (összeadás, kivonás 0-ig, egész osztás, vizuális pötty-súgó) beállítható 0–20/100 számkörrel, valamint interaktív 10×10 / 20×20-as szorzótábla-gyakorlóval.
 
 ---
 
@@ -64,6 +65,7 @@ A projekt fájlstruktúrája és szerepkörei:
 - **`skills.py`**: Programozott képességek (ARASAAC API hívás, kvíz generálás, gyorsítótár kezelés).
 - **`i18n.py`**: Tisztán Pythonban megírt fordításkezelő, amely beolvassa a nyelvi `.po` fájlokat.
 - **`visual_abc.py`**: A Vizuális ABC interaktív betű- és szótanuló modulja.
+- **`visual_iras.py`**: A Vizuális ÍRÁS interaktív képfelismerő és szókirakó modulja.
 - **`visual_matek.py`**: A Vizuális MATEK alapművelet- és szorzótábla-gyakorló modulja.
 - **`langs/`**: A nyelvi fájlokat tartalmazó mappa (`en.po`, `hu.po`).
 
@@ -115,7 +117,7 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 > [!IMPORTANT]
 > **API kulcs követelmények és kompatibilitás:**
 >
-> - **VisualBridge (Fő funkció), Vizuális ABC és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC és a Vizuális MATEK pedig teljesen helyben fut).
+> - **VisualBridge (Fő funkció), Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK pedig teljesen helyben fut).
 > - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
 > - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
 >

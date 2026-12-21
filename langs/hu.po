@@ -207,3 +207,15 @@ msgstr "4 alapművelet (0–100) és interaktív szorzótábla gyakorlása – j
 
 msgid "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
 msgstr "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
+
+msgid "Vizuális ÍRÁS"
+msgstr "Vizuális ÍRÁS (csak magyarul)"
+
+msgid "✏️ Vizuális ÍRÁS"
+msgstr "✏️ Vizuális ÍRÁS"
+
+msgid "Kép felismerése beszéddel, majd a szó leírása ABC kártyákkal – jelenleg csak magyarul elérhető."
+msgstr "Kép felismerése beszéddel, majd a szó leírása ABC kártyákkal – jelenleg csak magyarul elérhető."
+
+msgid "A Vizuális ÍRÁS modul jelenleg csak magyar nyelven érhető el."
+msgstr "A Vizuális ÍRÁS modul jelenleg csak magyar nyelven érhető el."

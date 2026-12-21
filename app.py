@@ -10,6 +10,7 @@ from agents import VisualBridgeAgent
 from i18n import TranslationManager
 from skills import generate_non_verbal_quiz
 from visual_abc import render_visual_abc_html
+from visual_iras import render_visual_iras_html
 from visual_matek import render_visual_matek_html
 
 logger = logging.getLogger(__name__)
@@ -126,7 +127,7 @@ def show_history_dialog(lang):
 st.sidebar.subheader(_("🧭 Navigáció"))
 selected_mode = st.sidebar.radio(
     _("Válasszon funkciót:"),
-    options=["VisualBridge", "Text Simplifier", "Vizuális ABC", "Vizuális MATEK"],
+    options=["VisualBridge", "Text Simplifier", "Vizuális ABC", "Vizuális ÍRÁS", "Vizuális MATEK"],
     format_func=lambda x: _(x),
     key="sidebar_nav"
 )
@@ -1030,6 +1031,21 @@ elif selected_mode == "Vizuális ABC":
         include_y=st.session_state.abc_include_y,
     )
     st.iframe(abc_html, height=1150)
+
+
+elif selected_mode == "Vizuális ÍRÁS":
+    st.markdown(f"""
+    <div class="banner">
+        <h1>{_('✏️ Vizuális ÍRÁS')}</h1>
+        <p>{_('Kép felismerése beszéddel, majd a szó leírása ABC kártyákkal – jelenleg csak magyarul elérhető.')}</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    if lang_code != "hu":
+        st.info(_("A Vizuális ÍRÁS modul jelenleg csak magyar nyelven érhető el."))
+
+    iras_html = render_visual_iras_html(speech_rate=speech_rate)
+    st.iframe(iras_html, height=820)
 
 
 elif selected_mode == "Vizuális MATEK":

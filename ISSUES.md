@@ -11,6 +11,11 @@ A hangfelolvasás a böngészők beépített **Web Speech API** (JavaScript `win
 3. **Autoplay / Interakciós korlátozások**: A modern böngészők biztonsági okokból letiltják az automatikus hanghatásokat (Autoplay Policy) mindaddig, amíg a felhasználó közvetlenül interakcióba nem lép a dokumentummal (kattintás).
 4. **Iframe Sandbox korlátozások**: Mivel a kód egy iframe-ben fut, egyes böngészők biztonsági okokból blokkolják a beágyazott elemek hozzáférését a beszédmotorhoz.
 
+## 2. Web Speech API (`SpeechRecognition`) Mikrofon problémák (Vizuális ABC / Vizuális ÍRÁS)
+
+1. **Böngésző-támogatás**: A böngészős beszédfelismerés (`SpeechRecognition` / `webkitSpeechRecognition`) elsősorban **Chrome** és **Edge** böngészőkben érhető el (`localhost` vagy `https://` alatt); Firefox alatt jellemzően nem támogatott.
+2. **Mikrofon-engedély és hardveres némítás**: Ellenőrizze a böngésző és a rendszer mikrofon-engedélyeit, valamint a hardveres némítógombot. Mikrofon nélkül a képernyőn lévő **tartalék gombokkal** is végigjátszható a feladat.
+
 ---
 
 ### EN: Why is there no sound in some browsers?
@@ -21,3 +26,8 @@ The text-to-speech features rely on the browser-native **Web Speech API** (JavaS
 2. **Asynchronous Voice Loading**: In many browsers (like Chrome), the list of available voices is loaded asynchronously after the page opens. If you trigger the text-to-speech button before the browser finishes loading these voices, the speech queue might remain empty.
 3. **Autoplay/Interaction Policies**: Modern browsers restrict automatic audio playback (Autoplay Policy) until the user has directly interacted with the document (clicked/tapped).
 4. **Iframe Sandbox Restrictions**: Because the component is rendered inside an iframe, some browser security policies block sandboxed frames from accessing the system's speech synthesis engine.
+
+### EN: Web Speech API (`SpeechRecognition`) Microphone Issues (Visual ABC / Visual WRITING)
+
+1. **Browser Support**: Browser speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`) is primarily supported in **Chrome** and **Edge** (over `localhost` or `https://`); Firefox typically does not support it.
+2. **Mic Permissions & Hardware Mute**: Ensure browser/OS microphone permissions are granted and any hardware mic mute switch is off. Fallback confirmation buttons allow full use even without a microphone.

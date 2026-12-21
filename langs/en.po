@@ -207,3 +207,15 @@ msgstr "4 basic math operations (0–100) and interactive multiplication table �
 
 msgid "A Vizuális MATEK modul jelenleg csak magyar nyelven érhető el."
 msgstr "The Visual MATH module is currently only available in Hungarian."
+
+msgid "Vizuális ÍRÁS"
+msgstr "Visual WRITING (Hungarian only)"
+
+msgid "✏️ Vizuális ÍRÁS"
+msgstr "✏️ Visual WRITING"
+
+msgid "Kép felismerése beszéddel, majd a szó leírása ABC kártyákkal – jelenleg csak magyarul elérhető."
+msgstr "Recognize pictures by speaking, then spell the word with ABC cards – currently only available in Hungarian."
+
+msgid "A Vizuális ÍRÁS modul jelenleg csak magyar nyelven érhető el."
+msgstr "The Visual WRITING module is currently only available in Hungarian."
