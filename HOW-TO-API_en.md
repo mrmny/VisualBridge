@@ -53,3 +53,20 @@ flowchart TD
 - **Absolute Expiration Timer**: The key is kept in memory for a maximum duration of **30 minutes from the time it was submitted**.
 - **Session Extension Prompt**: Exactly **1 minute before expiration** (at the 29-minute mark), a Bootstrap modal dialog pops up, prompting the user if they wish to extend their session.
 - **Extension Options**: If the user chooses to extend, they are presented with a selection of **5, 10, 15, or 30 minutes** to keep their session active. If the modal is dismissed, the key remains usable for the remaining 1 minute until the full 30-minute timer expires, at which point it is automatically cleared from `st.session_state`.
+
+---
+
+## 3. Models, Pricing & Disclaimer
+
+> [!WARNING]
+> **Important Disclaimer:** Google frequently updates and deprecates Gemini models, and may change pricing or free-tier quotas at any time. **Before using an API key, always verify that your chosen model is still active and check its current pricing!** The project author cannot assume responsibility for model availability, deprecations, or unexpected API charges.
+
+- **Available Models (official list):** [Google AI Studio – Models](https://aistudio.google.com/docs/models)
+- **Current Pricing & Limits:** [Google AI Studio – Pricing](https://aistudio.google.com/docs/pricing)
+
+### Model Guide & Recommendations (informational only)
+
+- **Limited Free Tier:** Available without a credit card under strict RPM/RPD rate limits — typically `Flash` and `Flash-Lite` models (e.g., [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)). *Note: exceeding free-tier limits returns an error rather than billing you, though prompts may be used for product improvement outside EEA/Switzerland/UK.*
+- **Low-Cost (Paid Tier):** `Flash-Lite` variants (e.g., [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)) offer the lowest token rates for fast, high-volume tasks.
+- **Recommended for Text Simplification:** `agents.py` currently uses `gemini-3.5-flash` for reliable Easy-to-Read sentence structuring; [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) or [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview) are good alternatives to verify on the live models page.
+- **Recommended for Visual WRITING:** The current **Visual WRITING** module (as well as **Visual ABC** and **Visual MATH**) **runs 100% locally in the browser — it uses no Gemini API calls and incurs zero API cost**. *(If future iterations add AI-based word checks or image generation, a fast, low-cost `Flash` or `Flash-Lite` model would be recommended.)*

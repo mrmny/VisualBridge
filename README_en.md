@@ -122,6 +122,8 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 > **How to get a free Gemini API key?**
 > You can obtain an API key for free (with generous free-tier limits) at [Google AI Studio](https://aistudio.google.com/).
 >
+> **Models, Pricing & Disclaimer:** Always verify live model availability at [Google AI Studio Models](https://aistudio.google.com/docs/models) and current rates at [Google AI Studio Pricing](https://aistudio.google.com/docs/pricing) before using an API key (see [HOW-TO-API_en.md](HOW-TO-API_en.md)). The author assumes no responsibility for model deprecations, quota limits, or billing charges.
+>
 > **Note:** If `GEMINI_API_KEY` is not provided or matches the placeholder, the application automatically boots into **Mock (Simulation) Mode** using preconfigured templates.
 
 ---

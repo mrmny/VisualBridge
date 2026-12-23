@@ -65,6 +65,16 @@ flowchart TD
 - **Session Extension Prompt**: Exactly **1 minute before expiration** (at the 29-minute mark), a Bootstrap modal dialog pops up, prompting the user if they wish to extend their session.
 - **Extension Options**: If the user chooses to extend, they are presented with a selection of **5, 10, 15, or 30 minutes** to keep their session active. If the modal is dismissed, the key remains usable for the remaining 1 minute until the full 30-minute timer expires, at which point it is automatically cleared from `st.session_state`.
 
+#### 3. Models, Pricing & Disclaimer
+
+> [!WARNING]
+> **Important Disclaimer:** Google frequently updates and deprecates Gemini models, and may change pricing or free-tier quotas at any time. **Before using an API key, always verify that your chosen model is still active and check its current pricing!** The project author cannot assume responsibility for model availability, deprecations, or unexpected API charges.
+
+- **Available Models:** [Google AI Studio – Models](https://aistudio.google.com/docs/models) | **Current Pricing:** [Google AI Studio – Pricing](https://aistudio.google.com/docs/pricing)
+- **Limited Free Tier / Low-Cost:** Typically `Flash` and `Flash-Lite` variants (e.g., [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)).
+- **Recommended for Text Simplification:** `gemini-3.5-flash` (configured in `agents.py`), or `gemini-3.5-flash-lite` / `gemini-3-flash-preview` as lower-cost alternatives.
+- **Recommended for Visual WRITING:** Runs **100% locally in the browser** (along with Visual ABC and Visual MATH) — **no Gemini API key or cost required**.
+
 ---
 
 ## Magyar dokumentáció
@@ -118,3 +128,13 @@ flowchart TD
 - **Abszolút lejárati időzítő**: A kulcs a **megadásától számított 30 percig érvényes** a memóriában.
 - **Munkamenet meghosszabbítási felugró ablak**: Pontosan **1 perccel a lejárat előtt** (a 29. percnél) megjelenik egy Bootstrap modal ablak, amely megkérdezi a felhasználótól, hogy szeretné-e meghosszabbítani a munkamenetet.
 - **Hosszabbítási opciók**: Ha a felhasználó a meghosszabbítás mellett dönt, választhat **5, 10, 15 vagy 30 perc** közötti időtartamot a munkamenet aktívan tartásához. Ha a felhasználó bezárja vagy elutasítja a modal ablakot, a kulcs a hátralévő maximum 1 percben továbbra is használható marad, és csak a teljes 30 perces időtartam leteltekor törlődik automatikusan a `st.session_state`-ből.
+
+#### 3. Modellek, árak és felelősségkizárás
+
+> [!WARNING]
+> **Fontos felelősségkizárás:** A Google folyamatosan frissíti és vezeti ki a Gemini modelleket, illetve módosíthatja az árazást és az ingyenes kereteket. **API kulcs használata előtt mindig ellenőrizd, hogy a kiválasztott modell elérhető-e még és mennyi az aktuális díja!** A modell-elérhetőségből, kivezetésből vagy API-költségekből eredő esetleges eltérésekért a projekt készítője nem tud felelősséget vállalni.
+
+- **Elérhető modellek:** [Google AI Studio – Modellek](https://aistudio.google.com/docs/models) | **Aktuális árak:** [Google AI Studio – Árak](https://aistudio.google.com/docs/pricing)
+- **Korlátozottan ingyenes / Olcsó:** Jellemzően a `Flash` és `Flash-Lite` modellek (pl. [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)).
+- **Szövegegyszerűsítéshez ajánlott:** `gemini-3.5-flash` (jelenleg az `agents.py`-ban), vagy költségtakarékos alternatívaként `gemini-3.5-flash-lite` / `gemini-3-flash-preview`.
+- **Vizuális ÍRÁS-hoz ajánlott:** **Teljesen helyben fut a böngészőben** (a Vizuális ABC-vel és a Vizuális MATEK-kal együtt) – **nem használ Gemini API-t és nincs költsége**.

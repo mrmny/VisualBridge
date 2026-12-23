@@ -123,6 +123,8 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 >
 > **Hogyan szerezhet ingyenes Gemini API kulcsot?**
 > Látogasson el a [Google AI Studio](https://aistudio.google.com/) oldalára, ahol ingyenesen vagy rendkívül kedvező feltételekkel generálhat saját API kulcsot.
+>
+> **Modellek, árak és felelősségkizárás:** API kulcs használata előtt mindig ellenőrizze a [Google AI Studio modellek](https://aistudio.google.com/docs/models) és [Google AI Studio árak](https://aistudio.google.com/docs/pricing) oldalán, hogy a kiválasztott modell elérhető-e még és mennyi az ára (részletek: [HOW-TO-API_hu.md](HOW-TO-API_hu.md)). Ilyenért a készítő nem tud felelősséget vállalni.
 
 ---
 

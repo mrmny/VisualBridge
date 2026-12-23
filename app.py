@@ -187,6 +187,11 @@ else:
 
 with st.sidebar.expander(expander_title):
     st.write(_("Adja meg saját Gemini API kulcsát a teljes értékű mesterséges intelligencia (szöveg-egyszerűsítés és piktogram-leképezés) használatához. A kulcs kizárólag a böngésző munkamenet memóriájában tárolódik."))
+    st.caption(
+        "⚠️ Használat előtt ellenőrizd az aktuális [modelleket](https://aistudio.google.com/docs/models) és [árakat](https://aistudio.google.com/docs/pricing) – ezekért felelősséget nem vállalok."
+        if lang_code == "hu"
+        else "⚠️ Before using a key, always check live [models](https://aistudio.google.com/docs/models) and [pricing](https://aistudio.google.com/docs/pricing) — no liability assumed."
+    )
 
     user_api_key_input = st.text_input(
         _("Gemini API kulcs:"),
