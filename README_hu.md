@@ -2,14 +2,14 @@
 
 ![Python 3.10+](assets/badges/Python-3.10+.svg)
 ![Streamlit](assets/badges/Streamlit-App.svg)
-![Gemini](assets/badges/Gemini-3.5-flash.svg)
+![Gemini](assets/badges/Gemini-3.5-flash-lite.svg)
 [![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg)](LICENC.md)
 
 A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogatja az autizmus spektrumzavarral (ASD), beszédfogyatékossággal és sajátos nevelési igényű (SNI) gyermekek oktatását. Az összetett oktatási szövegeket **könnyen érthető kommunikációvá** (tőmondatokká) alakítja, majd ezeket szabványosított vizuális piktogramokhoz társítja, így hidat képezve a non-verbális és vizuális tanulók számára.
 
 ## Fő funkciók
 
-1. **Szöveg-egyszerűsítő ágens (ADK-alapú)**: A Google Agent Development Kit (ADK) keretrendszert és a legújabb `gemini-3.5-flash` modellt használja az összetett mondatok egyszerű, időrendi tőmondatokká (könnyen érthető kommunikáció) alakítására.
+1. **Szöveg-egyszerűsítő ágens (ADK-alapú)**: A Google Agent Development Kit (ADK) keretrendszert és a `gemini-3.5-flash-lite` modellt használja az összetett mondatok egyszerű, időrendi tőmondatokká (könnyen érthető kommunikáció) alakítására. *(Megjegyzés: a projekt 2026/06/23-án eredetileg a `gemini-3.5-flash` modellel készült el, amely mára már nem elérhető.)*
 2. **MCP szerver integráció**: Helyi Model Context Protocol (MCP) szervert tartalmaz a képességek (piktogram leképezés, kvíz generálás) szabványos kiszolgálására.
 3. **Beépített biztonsági szűrők (Security)**: A tartalom szűrése és a biztonsági beállítások közvetlenül az ADK ágens szintjén vannak konfigurálva.
 4. **Ágens CLI**: Parancssori felület (`cli.py`) az ágens gyors és önálló terminál alapú tesztelésére és futtatására.
@@ -33,9 +33,9 @@ graph TD
     App -->|Nyers szöveg| Agent
 
     subgraph Google Agent Development Kit ADK
-        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash + Biztonság]
+        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash-Lite + Biztonság]
         GeminiSimp -->|Egyszerűsített mondatok| Agent
-        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash + Biztonság]
+        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash-Lite + Biztonság]
         GeminiMap -->|Kulcsszavak JSON| Agent
     end
 
@@ -59,7 +59,7 @@ graph TD
 A projekt fájlstruktúrája és szerepkörei:
 
 - **`app.py`**: A fő Streamlit modul. Kezeli a felület felosztását (bal/jobb oldal) és a CSS dizájn beillesztését.
-- **`agents.py`**: ADK-alapú koordinátor ágens, amely kezeli a Gemini API-val (gemini-3.5-flash) való kommunikációt biztonsági beállításokkal.
+- **`agents.py`**: ADK-alapú koordinátor ágens, amely kezeli a Gemini API-val (`gemini-3.5-flash-lite`) való kommunikációt biztonsági beállításokkal.
 - **`mcp_server.py`**: A FastMCP alapú helyi MCP szerver, amely eszközként teszi elérhetővé a piktogram leképezést.
 - **`cli.py`**: Parancssori felület az ágens közvetlen indításához.
 - **`skills.py`**: Programozott képességek (ARASAAC API hívás, kvíz generálás, gyorsítótár kezelés).
@@ -119,7 +119,7 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 >
 > - **VisualBridge (Fő funkció), Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK pedig teljesen helyben fut).
 > - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
-> - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
+> - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash-lite` modellre épül *(2026/06/23-án eredetileg `gemini-3.5-flash`-sel indult, de az már nem elérhető)*.
 >
 > **Hogyan szerezhet ingyenes Gemini API kulcsot?**
 > Látogasson el a [Google AI Studio](https://aistudio.google.com/) oldalára, ahol ingyenesen vagy rendkívül kedvező feltételekkel generálhat saját API kulcsot.

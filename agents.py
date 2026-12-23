@@ -1,16 +1,18 @@
 # HU: Ágens logika és Google GenAI API hívások kezelése (ADK keretrendszerrel)
 # EN: Agent logic and Google GenAI API integration using Google ADK
-import os
 import json
+import os
+
 from dotenv import load_dotenv
+from google.adk.agents import Agent
+from google.adk.models.google_llm import Gemini
+from google.adk.runners import InMemoryRunner
 
 # HU: Google GenAI és ADK importok
 # EN: Google GenAI and ADK imports
 from google.genai import types
+from google.genai.errors import APIError
 
-from google.adk.agents import Agent
-from google.adk.runners import InMemoryRunner
-from google.adk.models.google_llm import Gemini
 try:
     from google.adk.tools import McpToolset
 except ImportError:
@@ -18,7 +20,10 @@ except ImportError:
         from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
     except ImportError:
         from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset as McpToolset
-from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams, StdioServerParameters
+from google.adk.tools.mcp_tool.mcp_session_manager import (
+    StdioConnectionParams,
+    StdioServerParameters,
+)
 
 from skills import fetch_pictogram_by_keyword
 
@@ -33,6 +38,7 @@ if api_key and api_key != "a_te_valodi_gemini_api_kulcsod":
     os.environ["GOOGLE_API_KEY"] = api_key
 
 OAK_TREE_HU = "tölgyfa"
+DEFAULT_GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 class VisualBridgeAgent:
     """
@@ -97,8 +103,8 @@ class VisualBridgeAgent:
 
     def simplify_text(self, complex_text: str, lang: str = "hu") -> list:
         """
-        HU: 1. MODUL: Szöveg-egyszerűsítő ágens (ADK & gemini-3.5-flash).
-        EN: MODULE 1: Text simplification agent (ADK & gemini-3.5-flash).
+        HU: 1. MODUL: Szöveg-egyszerűsítő ágens (ADK & gemini-3.5-flash-lite).
+        EN: MODULE 1: Text simplification agent (ADK & gemini-3.5-flash-lite).
         """
         if self.is_mock:
             return self._mock_simplify_text(complex_text, lang)
@@ -126,11 +132,11 @@ class VisualBridgeAgent:
                 "5. Return only the transformed sentences, nothing else."
             )
 
-        # HU: ADK Ágens inicializálása a legújabb gemini-3.5-flash modellel
-        # EN: Initialize ADK Agent using the latest gemini-3.5-flash model
+        # HU: ADK Ágens inicializálása az aktív Gemini Flash-Lite modellel
+        # EN: Initialize ADK Agent using the active Gemini Flash-Lite model
         simp_agent = Agent(
             name="simplifier_agent",
-            model=Gemini(model="gemini-3.5-flash"),
+            model=Gemini(model=DEFAULT_GEMINI_MODEL),
             instruction=system_prompt,
             generate_content_config=types.GenerateContentConfig(
                 safety_settings=self.safety_settings,
@@ -159,8 +165,8 @@ class VisualBridgeAgent:
 
     def extract_keywords_to_json(self, sentences: list, lang: str = "hu") -> dict:
         """
-        HU: 2. MODUL: Piktogram-leképező ágens (ADK & gemini-3.5-flash).
-        EN: MODULE 2: Pictogram mapping agent (ADK & gemini-3.5-flash).
+        HU: 2. MODUL: Piktogram-leképező ágens (ADK & gemini-3.5-flash-lite).
+        EN: MODULE 2: Pictogram mapping agent (ADK & gemini-3.5-flash-lite).
         """
         if self.is_mock:
             return self._mock_extract_keywords_to_json(sentences, lang)
@@ -202,7 +208,7 @@ class VisualBridgeAgent:
         # EN: Initialize ADK Agent with structured JSON output configuration
         keyword_agent = Agent(
             name="keyword_agent",
-            model=Gemini(model="gemini-3.5-flash"),
+            model=Gemini(model=DEFAULT_GEMINI_MODEL),
             instruction=system_prompt,
             generate_content_config=types.GenerateContentConfig(
                 safety_settings=self.safety_settings,
@@ -368,7 +374,7 @@ if __name__ == "__main__":
         try:
             eredmeny = agent.process_pipeline(teszt_szöveg)
             print(json.dumps(eredmeny, indent=2, ensure_ascii=False))
-        except Exception as e:
+        except (APIError, RuntimeError, ValueError, OSError) as e:
             print(f"Hiba történt: {e}")
     else:
         print("Mock mód tesztelése (nincs API kulcs):")

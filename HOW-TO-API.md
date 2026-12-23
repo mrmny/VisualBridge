@@ -72,7 +72,7 @@ flowchart TD
 
 - **Available Models:** [Google AI Studio – Models](https://aistudio.google.com/docs/models) | **Current Pricing:** [Google AI Studio – Pricing](https://aistudio.google.com/docs/pricing)
 - **Limited Free Tier / Low-Cost:** Typically `Flash` and `Flash-Lite` variants (e.g., [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)).
-- **Recommended for Text Simplification:** `gemini-3.5-flash` (configured in `agents.py`), or `gemini-3.5-flash-lite` / `gemini-3-flash-preview` as lower-cost alternatives.
+- **Recommended for Text Simplification:** [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) (configured in `agents.py`, overridable via `GEMINI_MODEL`), or [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview). *(Note: originally completed on 2026/06/23 with `gemini-3.5-flash`, which is no longer available.)*
 - **Recommended for Visual WRITING:** Runs **100% locally in the browser** (along with Visual ABC and Visual MATH) — **no Gemini API key or cost required**.
 
 ---
@@ -136,5 +136,5 @@ flowchart TD
 
 - **Elérhető modellek:** [Google AI Studio – Modellek](https://aistudio.google.com/docs/models) | **Aktuális árak:** [Google AI Studio – Árak](https://aistudio.google.com/docs/pricing)
 - **Korlátozottan ingyenes / Olcsó:** Jellemzően a `Flash` és `Flash-Lite` modellek (pl. [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview), [gemini-2.5-flash-lite](https://aistudio.google.com/docs/models/gemini-2.5-flash-lite)).
-- **Szövegegyszerűsítéshez ajánlott:** `gemini-3.5-flash` (jelenleg az `agents.py`-ban), vagy költségtakarékos alternatívaként `gemini-3.5-flash-lite` / `gemini-3-flash-preview`.
+- **Szövegegyszerűsítéshez ajánlott:** [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) (beállítva az `agents.py`-ban, felülírható a `GEMINI_MODEL` változóval), vagy [gemini-3-flash-preview](https://aistudio.google.com/docs/models/gemini-3-flash-preview). *(Megjegyzés: 2026/06/23-án eredetileg a `gemini-3.5-flash` modellel készült el, amely mára már nem elérhető.)*
 - **Vizuális ÍRÁS-hoz ajánlott:** **Teljesen helyben fut a böngészőben** (a Vizuális ABC-vel és a Vizuális MATEK-kal együtt) – **nem használ Gemini API-t és nincs költsége**.

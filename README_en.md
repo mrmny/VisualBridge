@@ -2,14 +2,14 @@
 
 ![Python 3.10+](assets/badges/Python-3.10+.svg)
 ![Streamlit](assets/badges/Streamlit-App.svg)
-![Gemini](assets/badges/Gemini-3.5-flash.svg)
+![Gemini](assets/badges/Gemini-3.5-flash-lite.svg)
 [![License: AGPLv3+](assets/badges/License-AGPLv3+.svg)](LICENSE.md)
 
 **VisualBridge** is a visual accessibility application designed to support the education of children with Autism Spectrum Disorder (ASD), speech impairments, and special educational needs (SEN / SNI). By translating complex text into Easy-to-Read Communication (simplified sentences) and mapping them to standardized visual pictograms, VisualBridge builds a bridge of understanding for non-verbal and visual learners.
 
 ## Core Features
 
-1. **Text Simplification Agent (Gemini-powered)**: Uses the Google Agent Development Kit (ADK) with `gemini-3.5-flash` model to convert complex paragraphs into simple, chronological sentences (conforming to Easy-to-Read standards).
+1. **Text Simplification Agent (Gemini-powered)**: Uses the Google Agent Development Kit (ADK) with the `gemini-3.5-flash-lite` model to convert complex paragraphs into simple, chronological sentences (conforming to Easy-to-Read standards). *(Note: the project was originally completed on 2026/06/23 using `gemini-3.5-flash`, which has since been retired/unavailable.)*
 2. **MCP Server Integration**: Includes a local Model Context Protocol (MCP) server exposing tools for pictogram mapping and quiz generation.
 3. **Security & Safety Guardrails**: Robust safety filters (hate speech, harassment, etc.) configured directly on the Gemini model via the ADK.
 4. **ARASAAC API Integration & Caching**: Direct API integration with the ARASAAC symbol repository, backed by a local JSON cache (`arasaac_cache.json`) to minimize external calls.
@@ -33,9 +33,9 @@ graph TD
     App -->|Raw text| Agent
 
     subgraph Google Agent Development Kit ADK
-        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash + Safety]
+        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash-Lite + Safety]
         GeminiSimp -->|Simplified Sentences| Agent
-        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash + Safety]
+        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash-Lite + Safety]
         GeminiMap -->|Keywords JSON| Agent
     end
 
@@ -57,7 +57,7 @@ graph TD
 ```
 
 - **`app.py`**: The main entrypoint. Handles layout partition and custom styling injection.
-- **`agents.py`**: ADK coordinator agent utilizing `gemini-3.5-flash` with safety configuration.
+- **`agents.py`**: ADK coordinator agent utilizing `gemini-3.5-flash-lite` with safety configuration.
 - **`mcp_server.py`**: High-performance MCP server built with `FastMCP` exposing core capabilities as tools.
 - **`cli.py`**: Command-line interface for the ADK agent.
 - **`skills.py`**: Integrates external capabilities such as the ARASAAC API, cache management, and quiz logic.
@@ -117,7 +117,7 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 >
 > - **VisualBridge (Main feature), Visual ABC, Visual WRITING & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC, Visual WRITING, and Visual MATH run completely locally in the browser).
 > - **Text Simplifier:** This dedicated feature **strictly requires a valid Google Gemini API key**.
-> - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
+> - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash-lite` model *(originally built on 2026/06/23 with `gemini-3.5-flash`, which is no longer available)*, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
 >
 > **How to get a free Gemini API key?**
 > You can obtain an API key for free (with generous free-tier limits) at [Google AI Studio](https://aistudio.google.com/).

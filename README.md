@@ -2,7 +2,7 @@
 
 ![Python 3.10+](assets/badges/Python-3.10+.svg)
 ![Streamlit](assets/badges/Streamlit-App.svg)
-![Gemini](assets/badges/Gemini-3.5-flash.svg)
+![Gemini](assets/badges/Gemini-3.5-flash-lite.svg)
 [![License: AGPLv3+](assets/badges/License-AGPLv3+.svg)](LICENSE.md)
 [![Licenc: AGPLv3+](assets/badges/Licenc-AGPLv3+.svg)](LICENC.md)
 
@@ -21,7 +21,7 @@
 
 ### Core Features
 
-1. **Text Simplification Agent (Gemini-powered)**: Uses the Google Agent Development Kit (ADK) with `gemini-3.5-flash` model to convert complex paragraphs into simple, chronological sentences (conforming to Easy-to-Read standards).
+1. **Text Simplification Agent (Gemini-powered)**: Uses the Google Agent Development Kit (ADK) with the `gemini-3.5-flash-lite` model to convert complex paragraphs into simple, chronological sentences (conforming to Easy-to-Read standards). *(Note: the project was originally completed on 2026/06/23 using `gemini-3.5-flash`, which has since become unavailable.)*
 2. **MCP Server Integration**: Includes a local Model Context Protocol (MCP) server exposing tools for pictogram mapping and quiz generation.
 3. **Security & Safety Guardrails**: Robust safety filters (hate speech, harassment, etc.) configured directly on the Gemini model via the ADK.
 4. **ARASAAC API Integration & Caching**: Direct API integration with the ARASAAC symbol repository, backed by a local JSON cache (`arasaac_cache.json`) to minimize external calls.
@@ -45,9 +45,9 @@ graph TD
     App -->|Raw text| Agent
 
     subgraph Google Agent Development Kit ADK
-        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash + Safety]
+        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash-Lite + Safety]
         GeminiSimp -->|Simplified Sentences| Agent
-        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash + Safety]
+        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash-Lite + Safety]
         GeminiMap -->|Keywords JSON| Agent
     end
 
@@ -69,7 +69,7 @@ graph TD
 ```
 
 - **`app.py`**: The main entrypoint. Handles layout partition and custom styling injection.
-- **`agents.py`**: ADK coordinator agent utilizing `gemini-3.5-flash` with safety configuration.
+- **`agents.py`**: ADK coordinator agent utilizing `gemini-3.5-flash-lite` with safety configuration.
 - **`mcp_server.py`**: High-performance MCP server built with `FastMCP` exposing core capabilities as tools.
 - **`cli.py`**: Command-line interface for the ADK agent.
 - **`skills.py`**: Integrates external capabilities such as the ARASAAC API, cache management, and quiz logic.
@@ -129,7 +129,7 @@ GEMINI_API_KEY=your_actual_gemini_api_key
 >
 > - **VisualBridge (Main feature), Visual ABC, Visual WRITING & Visual MATH:** Can run without an API key (**Mock/Simulation mode** for VisualBridge; Visual ABC, Visual WRITING, and Visual MATH run completely locally in the browser).
 > - **Text Simplifier:** This dedicated feature **strictly requires a valid Google Gemini API key**.
-> - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash` model, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
+> - **Only Google Gemini API keys are supported:** Because this application is built using the official Google ADK (Agent Development Kit) and leverages the `gemini-3.5-flash-lite` model *(originally built on 2026/06/23 with `gemini-3.5-flash`, which is no longer available)*, API keys from other providers (e.g. OpenAI, Claude, DeepSeek, Mistral) will fail to authenticate.
 >
 > **How to get a free Gemini API key?**
 > You can obtain an API key for free (with generous free-tier limits) at [Google AI Studio](https://aistudio.google.com/).
@@ -199,7 +199,7 @@ A **VisualBridge** egy vizuális akadálymentesítő alkalmazás, amely támogat
 
 ## Fő Funkciók
 
-1. **Szöveg-egyszerűsítő ágens (ADK-alapú)**: A Google Agent Development Kit (ADK) keretrendszert és a legújabb `gemini-3.5-flash` modellt használja az összetett mondatok egyszerű, időrendi tőmondatokká (könnyen érthető kommunikáció) alakítására.
+1. **Szöveg-egyszerűsítő ágens (ADK-alapú)**: A Google Agent Development Kit (ADK) keretrendszert és a `gemini-3.5-flash-lite` modellt használja az összetett mondatok egyszerű, időrendi tőmondatokká (könnyen érthető kommunikáció) alakítására. *(Megjegyzés: a projekt 2026/06/23-án eredetileg a `gemini-3.5-flash` modellel készült el, amely mára már nem elérhető.)*
 2. **MCP Szerver integráció**: Helyi Model Context Protocol (MCP) szervert tartalmaz a képességek (piktogram leképezés, kvíz generálás) szabványos kiszolgálására.
 3. **Beépített biztonsági szűrők (Security)**: A tartalom szűrése és a biztonsági beállítások közvetlenül az ADK ágens szintjén vannak konfigurálva.
 4. **Ágens CLI**: Parancssori felület (`cli.py`) az ágens gyors és önálló terminál alapú tesztelésére és futtatására.
@@ -223,9 +223,9 @@ graph TD
     App -->|Nyers szöveg| Agent
 
     subgraph Google Agent Development Kit ADK
-        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash + Biztonság]
+        Agent -->|1. simplify_text| GeminiSimp[Gemini 3.5 Flash-Lite + Biztonság]
         GeminiSimp -->|Egyszerűsített mondatok| Agent
-        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash + Biztonság]
+        Agent -->|2. extract_keywords| GeminiMap[Gemini 3.5 Flash-Lite + Biztonság]
         GeminiMap -->|Kulcsszavak JSON| Agent
     end
 
@@ -249,7 +249,7 @@ graph TD
 A projekt fájlstruktúrája és szerepkörei:
 
 - **`app.py`**: A fő Streamlit modul. Kezeli a felület felosztását (bal/jobb oldal) és a CSS dizájn beillesztését.
-- **`agents.py`**: ADK-alapú koordinátor ágens, amely kezeli a Gemini API-val (gemini-3.5-flash) való kommunikációt biztonsági beállításokkal.
+- **`agents.py`**: ADK-alapú koordinátor ágens, amely kezeli a Gemini API-val (`gemini-3.5-flash-lite`) való kommunikációt biztonsági beállításokkal.
 - **`mcp_server.py`**: A FastMCP alapú helyi MCP szerver, amely eszközként teszi elérhetővé a piktogram leképezést.
 - **`cli.py`**: Parancssori felület az ágens közvetlen indításához.
 - **`skills.py`**: Programozott képességek (ARASAAC API hívás, kvíz generálás, gyorsítótár kezelés).
@@ -309,7 +309,7 @@ GEMINI_API_KEY=a_te_valodi_gemini_api_kulcsod
 >
 > - **VisualBridge (Fő funkció), Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK:** Működnek API kulcs nélkül is (a fő funkció **szimulációs/mock módban**, a Vizuális ABC, Vizuális ÍRÁS és Vizuális MATEK pedig teljesen helyben fut).
 > - **Szövegegyszerűsítő (Text Simplifier):** Ennek a dedikált funkciónak a használatához **mindenképpen valós Google Gemini API kulcs szükséges**.
-> - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash` modellre épül.
+> - **Kizárólag Google Gemini API kulcs használható:** Más szolgáltatók kulcsai (pl. OpenAI, Mistral, DeepSeek, Claude) hitelesítési hibát okoznak, mivel az ágens a Google ADK keretrendszerére és a `gemini-3.5-flash-lite` modellre épül *(2026/06/23-án eredetileg `gemini-3.5-flash`-sel indult, de az már nem elérhető)*.
 >
 > **Hogyan szerezhet ingyenes Gemini API kulcsot?**
 > Látogasson el a [Google AI Studio](https://aistudio.google.com/) oldalára, ahol ingyenesen vagy rendkívül kedvező feltételekkel generálhat saját API kulcsot.
